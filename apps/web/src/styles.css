@@ -1,0 +1,29 @@
+/* Words defaults sit in the lowest layer so every app rule wins over them. */
+@import "@pierre/words/styles.css" layer(words);
+
+@import "./styles/layers.css";
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
+@import "./styles/core/reset.css";
+@import "./styles/core/base.css";
+@import "./styles/core/landing.css";
+@import "./styles/core/workspace.css";
+@import "./styles/core/components.css";
+@import "./styles/core/responsive.css";
+
+/* Unlayered feature modules: import order is cascade order; see styles/README.md. */
+@import "./styles/features/answers.css";
+@import "./styles/features/refinements.css";
+@import "./styles/features/interaction-feedback.css";
+@import "./styles/features/sharing.css";
+@import "./styles/features/workspace-actions.css";
+@import "./styles/features/breadcrumbs.css";
+@import "./styles/features/knowledge-bases.css";
+@import "./styles/features/dialogs.css";
+@import "./styles/features/search.css";
+@import "./styles/features/learning.css";
+@import "./styles/features/sidebar.css";
+@import "./styles/features/workspace-chrome.css";
+@import "./styles/features/sidebar-rail.css";
+@import "./styles/features/roadmaps.css";
+@import "./styles/features/landing.css";

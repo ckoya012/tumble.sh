@@ -1,0 +1,36 @@
+{
+  "name": "@tumble/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "bun run typecheck && vite build",
+    "typecheck": "bun ../../scripts/export-roadmaps.mjs --check && tsc --noEmit -p tsconfig.app.json --pretty false && tsc --noEmit -p tsconfig.node.json --pretty false",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pierre/highlights": "0.5.2",
+    "@pierre/words": "0.3.0",
+    "@ui-sdk/core": "^0.1.0-beta.1",
+    "@ui-sdk/react": "^0.1.0-beta.1",
+    "mdast-util-from-markdown": "2.0.2",
+    "mdast-util-math": "^3.0.0",
+    "micromark-extension-math": "^3.1.0",
+    "pele": "1.13.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0",
+    "vitest": "^5.0.0"
+  }
+}

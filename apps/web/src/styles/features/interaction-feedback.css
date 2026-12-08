@@ -1,0 +1,76 @@
+/* Interaction feedback: animate only local pointer-triggered controls, never content. */
+.copy-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.copy-answer {
+  display: grid;
+  justify-items: center;
+}
+.copy-answer[data-copied="true"] {
+  color: var(--signal);
+}
+.copy-error {
+  max-width: 28rem;
+  margin: var(--space-8) 0;
+  font-size: var(--text-14);
+  color: var(--ink);
+}
+.branch-opening {
+  color: var(--faded);
+  font-size: var(--text-13);
+  font-weight: 400;
+}
+.selection-prompt {
+  opacity: 1;
+  transition: opacity 125ms var(--ease-out);
+}
+.selection-prompt button {
+  white-space: nowrap;
+}
+@starting-style {
+  html[data-input="pointer"] .selection-prompt {
+    opacity: 0;
+  }
+}
+
+@starting-style {
+}
+.primary-button,
+.stop-button {
+  transition: transform 120ms var(--ease-out);
+}
+.primary-button:not(:disabled):active,
+.stop-button:not(:disabled):active {
+  transition-duration: 0ms;
+}
+.share-button {
+  width: auto;
+  gap: var(--space-8);
+  padding-inline: var(--space-12);
+}
+.notice-error {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+.notice-error button {
+  color: var(--ink);
+}
+html[data-input="keyboard"]
+  :is(.selection-prompt, .primary-button, .stop-button) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selection-prompt,
+  .primary-button,
+  .stop-button {
+    transition: none;
+  }
+
+  .primary-button:not(:disabled):active,
+  .stop-button:not(:disabled):active {
+    transform: none;
+  }
+}

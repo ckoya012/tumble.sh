@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "services": {
+    "turbopuffer": {
+      "region": "gcp-us-central1",
+      "api_key_env": "TURBOPUFFER_API_KEY"
+    },
+    "openai": {
+      "api_key_env": "OPENAI_API_KEY"
+    }
+  },
+  "knowledge_bases": [
+    {
+      "id": "hacker_news",
+      "name": "Hacker News articles",
+      "description": "Local browser fixture; no installed snapshot.",
+      "enabled": true,
+      "namespace": "browser-snapshot-not-installed",
+      "embedding": {
+        "model": "text-embedding-3-small",
+        "dimensions": 256
+      },
+      "ingestion": {
+        "adapter": "hn_firebase",
+        "options": {
+          "min_score": 2
+        }
+      },
+      "discovery": {
+        "timestamp": "source_created_at",
+        "rank": "source_score"
+      },
+      "policy": {
+        "max_documents": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+name: Deploy image
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  # The full CI suite from ci.yml. Runs in parallel with the image build; deploy waits for both.
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  build-and-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Image tag (short commit hash)
+        id: tag
+        run: echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build frontend
+        run: bun run roadmaps:generate && bun run --cwd apps/web build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+
+      # Both targets share the builder stage, so the second build reuses the cached Rust compile.
+      - name: Build and push images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          docker build --target app -t "$REGISTRY/tumble:$TAG" -t "$REGISTRY/tumble:latest" .
+          docker build --target ingestion -t "$REGISTRY/tumble-ingestion:$TAG" -t "$REGISTRY/tumble-ingestion:latest" .
+          docker push --all-tags "$REGISTRY/tumble"
+          docker push --all-tags "$REGISTRY/tumble-ingestion"
+
+  # Deploys the app only, and only after the checks and the image build both succeed.
+  # Ingestion runs from crontab on the VM and is never started here.
+  # Enable by setting the repository variable AUTO_DEPLOY to "true" once the VM is prepared.
+  deploy:
+    needs: [checks, build-and-push]
+    if: vars.AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy the app
+        env:
+          TUMBLE_HOST: ${{ secrets.DEPLOY_HOST }}
+          TAG: ${{ needs.build-and-push.outputs.tag }}
+        run: |
+          scp deploy/compose.yaml "$TUMBLE_HOST:/opt/tumble/compose.yaml"
+          scp deploy/Justfile "$TUMBLE_HOST:/opt/tumble/Justfile"
+          # shellcheck disable=SC2029 # TAG is meant to expand locally before ssh sends the command.
+          ssh "$TUMBLE_HOST" "cd /opt/tumble && just deploy $TAG"

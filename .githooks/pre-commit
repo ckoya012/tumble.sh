@@ -1,0 +1,9 @@
+#!/bin/sh
+# Existing clones use native Gitleaks directly; new installs use .pre-commit-config.yaml.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+scanner=gitleaks
+if [ -x tmp/security-tools/gitleaks ]; then
+  scanner=tmp/security-tools/gitleaks
+fi
+exec "$scanner" git --pre-commit --staged --redact=100 --ignore-gitleaks-allow --gitleaks-ignore-path=/dev/null --config=.gitleaks.toml --no-color --no-banner

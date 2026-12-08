@@ -1,0 +1,19 @@
+# Optional, isolated local search snapshot database. Does not replace the application database.
+services:
+  local-kb:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: local_kb
+      POSTGRES_USER: local_kb
+      POSTGRES_PASSWORD: local_kb
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - local-kb-snapshots:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U local_kb -d local_kb']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  local-kb-snapshots:

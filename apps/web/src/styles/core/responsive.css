@@ -1,0 +1,96 @@
+@layer responsive {
+  @media (max-width: 900px) {
+    .share-menu > div {
+      width: min(340px, 90vw);
+    }
+    .shared-badge {
+      max-width: 70px;
+      padding: var(--space-8);
+      text-align: center;
+    }
+    .panel-track[data-panel-count="2"] {
+      width: 200%;
+    }
+    .panel-track[data-panel-count="2"] .conversation-panel {
+      flex: 0 0 50%;
+      width: 50%;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .landing-header .brand small {
+      display: none;
+    }
+    .prompt-card::before {
+      display: none;
+    }
+
+    .workspace-header > .brand {
+      padding: var(--space-20) var(--space-16);
+    }
+    .workspace-header .brand small {
+      display: none;
+    }
+    .breadcrumbs {
+      padding-inline: var(--space-8);
+    }
+    .share-menu,
+    .shared-badge {
+      margin-right: var(--space-16);
+    }
+    .breadcrumbs .breadcrumb-link {
+      max-width: 135px;
+      padding-right: 0.45rem;
+      padding-left: 0.45rem;
+    }
+
+    .workspace-header .brand strong {
+      font-size: var(--text-18);
+    }
+    .workspace-header .brand {
+      gap: 0.35rem;
+    }
+    .workspace-header .brand-logo {
+      width: 30px;
+      height: 30px;
+    }
+    .panel-stage:has(.panel-previous) {
+      padding-left: 52px;
+    }
+    .panel-stage:has(.panel-previous)::before {
+      left: 51px;
+    }
+    .panel-stage:has(.panel-next) {
+      padding-right: 52px;
+    }
+    .panel-track[data-panel-count="2"] {
+      width: 200%;
+    }
+    .panel-track[data-panel-count="2"] .conversation-panel {
+      flex: 0 0 50%;
+    }
+    .panel-header,
+    .turns {
+      padding-right: var(--space-20);
+      padding-left: var(--space-20);
+    }
+    .panel-header h2 {
+      font-size: 1.8rem;
+    }
+    .assistant-copy {
+      font-size: var(--text-17);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

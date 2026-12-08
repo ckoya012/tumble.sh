@@ -1,0 +1,43 @@
+[package]
+name = "github-collection"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "github-collection"
+path = "src/main.rs"
+
+[dependencies]
+tumble-operator-io = { path = "../../crates/operator-io" }
+tumble-ingestion-session = { path = "../../crates/ingestion-session" }
+tumble-ingestion-state = { path = "../../crates/ingestion-state" }
+tumble-ingestion-adapters = { path = "../../crates/ingestion-adapters" }
+tumble-catalog = { path = "../../crates/catalog" }
+base64 = "0.22"
+chrono = "0.4"
+clap = { version = "4", features = ["derive", "env"] }
+hex = "0.4"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = [
+  "json",
+  "rustls-tls",
+  "stream",
+] }
+scraper = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+tracing = "0.1"
+urlencoding = "2"
+sha2 = "0.11"
+tokio = { version = "1", features = [
+  "macros",
+  "rt-multi-thread",
+  "time",
+] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

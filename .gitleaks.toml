@@ -1,0 +1,6 @@
+title = "Tumble secret protection"
+
+[extend]
+useDefault = true
+
+# No broad exclusions or historical baseline: fix/rotate findings instead.

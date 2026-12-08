@@ -1,0 +1,305 @@
+@layer workspace {
+  .workspace-shell {
+    width: 100%;
+    min-width: 0;
+    height: 100vh;
+    /* --keyboard-viewport-height: see features/workspace/use-keyboard-viewport.ts */
+    height: var(--keyboard-viewport-height, 100dvh);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    overflow: hidden;
+    /* clip, unlike hidden, cannot be scrolled by focus or scrollIntoView (iOS keyboard). */
+    overflow: clip;
+  }
+  .workspace-header {
+    position: relative;
+    z-index: var(--z-header);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-bottom: 1px solid var(--ink);
+  }
+  .workspace-header > .brand {
+    grid-column: 1;
+    grid-row: 1;
+    padding: var(--space-20) clamp(var(--space-16), 5vw, 5rem);
+  }
+  .breadcrumbs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    overflow: visible;
+    border-top: 1px solid var(--line);
+    padding: 0.4rem clamp(var(--space-8), 4vw, 4.5rem);
+  }
+  .panel-stage {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .panel-stage:has(.panel-previous) {
+    padding-left: 64px;
+  }
+  .panel-stage:has(.panel-previous)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 63px;
+    border-left: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .panel-stage:has(.panel-next) {
+    padding-right: 64px;
+  }
+  .panel-navigation {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-panel-navigation);
+    pointer-events: none;
+  }
+  .panel-navigation button {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--paper-light);
+    box-shadow: 0 2px 8px var(--line-soft);
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .panel-navigation button:hover:not(:disabled) {
+      color: var(--paper-light);
+      background: var(--ink);
+    }
+  }
+  .panel-navigation button:disabled {
+    cursor: not-allowed;
+    color: var(--faded);
+    border-color: var(--line);
+    opacity: 0.65;
+  }
+  .panel-navigation svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .panel-previous {
+    left: 8px;
+  }
+  .panel-next {
+    right: 8px;
+  }
+  .breadcrumbs:has(details[open]) {
+    overflow: visible;
+  }
+  .breadcrumbs ol {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .breadcrumbs ol > li {
+    display: flex;
+    align-items: center;
+  }
+  .breadcrumbs ol > li:not(:last-child)::after {
+    margin: 0 var(--space-4);
+    color: var(--signal);
+    font: var(--text-18) var(--font-sans);
+  }
+  .breadcrumb-link {
+    max-width: 240px;
+    height: 100%;
+    overflow: hidden;
+    border: 0;
+    padding: var(--space-16) 0.85rem;
+    color: var(--faded);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: transparent;
+    font-size: var(--text-14);
+  }
+  .breadcrumb-link > span:first-child {
+    margin-right: 0.45rem;
+    color: var(--signal);
+    font: var(--text-14) var(--font-sans);
+  }
+  .breadcrumb-link[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-underline-offset: 0.3rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .breadcrumb-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--signal);
+      text-underline-offset: 0.3rem;
+    }
+  }
+
+  .share-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .share-menu {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-right: clamp(var(--space-16), 5vw, 5rem);
+  }
+  .share-button {
+    height: 48px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-4);
+    color: var(--ink);
+    background: transparent;
+    list-style: none;
+  }
+  .share-button svg {
+    display: block;
+  }
+  .share-menu[open] .share-button {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .share-button:hover {
+      color: var(--paper);
+      background: var(--ink);
+    }
+  }
+  .share-menu > div {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(340px, 90vw);
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid var(--ink);
+    background: var(--paper-light);
+    box-shadow: var(--shadow-offset);
+  }
+  .share-list {
+    border-top: 1px solid var(--line);
+  }
+  .share-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-left: var(--space-12);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .share-list span,
+  .share-list p {
+    overflow-wrap: anywhere;
+    font: var(--text-14)/var(--leading-snug) var(--font-sans);
+  }
+  .share-list p {
+    padding: var(--space-8) var(--space-12);
+  }
+  .share-menu > div .share-list button {
+    width: auto;
+    flex: none;
+    color: var(--signal);
+  }
+  .share-menu > div button {
+    min-height: 44px;
+    width: 100%;
+    border: 0;
+    padding: var(--space-12) var(--space-16);
+    text-align: left;
+    background: transparent;
+    font: 700 var(--text-14) var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .share-menu > div button + button {
+    border-top: 1px solid var(--line);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .share-menu > div button:hover {
+      color: var(--paper);
+      background: var(--ink);
+    }
+  }
+  .shared-badge {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-right: clamp(var(--space-16), 5vw, 5rem);
+    color: var(--signal-dark);
+    font: 700 var(--text-14) var(--font-sans);
+  }
+  .notice {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.7rem clamp(var(--space-16), 2.5vw, 2.4rem);
+    color: var(--paper);
+    background: var(--ink);
+    font: var(--text-14)/var(--leading-snug) var(--font-sans);
+  }
+  .notice input {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid rgba(247, 248, 245, 0.4);
+    padding: 0.35rem var(--space-8);
+    color: var(--paper);
+    background: transparent;
+  }
+  .notice button {
+    border: 0;
+    padding: 0.2rem var(--space-8);
+    color: var(--paper-deep);
+    background: transparent;
+    font-size: 1.2rem;
+  }
+  .panel-viewport {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--signal) var(--paper-deep);
+  }
+  .panel-track {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+  }
+  .panel-track .conversation-panel {
+    min-width: 0;
+    flex: 1 1 50%;
+    width: 50%;
+  }
+  .panel-track[data-panel-count="1"] .conversation-panel {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}

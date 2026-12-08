@@ -1,0 +1,26 @@
+[package]
+name = "tumble-knowledge"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+tumble-ingestion-adapters = { path = "../ingestion-adapters" }
+futures-util = "0.3"
+tumble-catalog = { path = "../catalog" }
+tumble-provider = { path = "../provider" }
+tumble-retrieval = { path = "../retrieval" }
+tumble-telemetry = { path = "../telemetry" }
+chrono = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["postgres"] }
+tokio = { version = "1", features = ["sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+axum = "0.8"
+futures-util = "0.3"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "test-util"] }

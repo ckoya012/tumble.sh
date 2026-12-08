@@ -1,0 +1,27 @@
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    min-width: 320px;
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  textarea,
+  input {
+    font: inherit;
+  }
+  button {
+    color: inherit;
+  }
+  a {
+    color: inherit;
+  }
+}

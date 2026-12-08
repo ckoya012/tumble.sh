@@ -1,0 +1,215 @@
+/* Unified saved-learning search action and modal. */
+.sidebar-content-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex: none;
+  min-height: 44px;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  color: var(--ink);
+  background: var(--paper-light);
+  font: 400 var(--text-13)/var(--leading-normal) var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-content-search svg {
+  flex: none;
+}
+.learning-search-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-16);
+  color: var(--ink);
+  background: var(--paper-light);
+  overflow: hidden;
+}
+.learning-search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.learning-search-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.learning-search-more,
+.learning-search-warning button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  padding: var(--space-8) var(--space-12);
+  color: var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+.learning-search-controls {
+  padding: var(--space-16) var(--space-20) var(--space-8);
+}
+.learning-search-controls label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-14);
+  font-weight: 500;
+}
+.learning-search-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.learning-search-controls p,
+.learning-search-warning {
+  color: var(--faded);
+  font-size: var(--text-13);
+  line-height: var(--leading-relaxed);
+}
+.learning-search-results {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-20) var(--space-20);
+  scrollbar-gutter: stable;
+}
+.learning-search-results ul {
+  list-style: none;
+  margin: 0 0 var(--space-12);
+  padding: 0;
+}
+.learning-search-results li {
+  border-top: 1px solid var(--line);
+}
+.learning-search-results li a {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-16) var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.learning-search-context {
+  color: var(--faded);
+  font-size: var(--text-12);
+}
+.learning-search-excerpt {
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+}
+.learning-search-excerpt mark {
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-weight: 600;
+}
+.learning-search-warning button {
+  margin-left: var(--space-8);
+}
+.turn[data-search-target] {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+  border-radius: var(--radius-8);
+}
+@media (hover: hover) and (pointer: fine) {
+  .learning-search-results li a:hover,
+  .sidebar-content-search:hover {
+    background: var(--paper-deep);
+  }
+}
+@media (max-width: 600px) {
+  .learning-search-controls,
+  .learning-search-results {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+}
+
+/* Original bordered search field, without repeated headings or instructions. */
+.learning-search-compact-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.learning-search-compact-controls input {
+  flex: 1;
+}
+.learning-search-compact-controls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--faded);
+  cursor: pointer;
+}
+.learning-search-results:has(ul:empty):not(:has(.learning-search-more, .learning-search-warning)) {
+  padding-bottom: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .learning-search-compact-controls button:hover {
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+}
+
+/* Search checks empty scope batches automatically; feedback is state, not instructions. */
+.learning-search-compact-controls {
+  position: relative;
+}
+.learning-search-empty {
+  margin: var(--space-12) 0 var(--space-16);
+  color: var(--faded);
+  font-size: var(--text-14);
+}
+
+/* Delayed search feedback stays inside the field and never shifts its geometry. */
+.learning-search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.learning-search-input-wrap input {
+  padding-right: 38px;
+}
+.learning-search-spinner-slot {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  visibility: hidden;
+  pointer-events: none;
+  color: var(--signal);
+}
+.learning-search-spinner-slot[data-visible] {
+  visibility: visible;
+}
+.learning-search-spinner {
+  display: block;
+}
+.learning-search-spinner-slot[data-visible] .learning-search-spinner {
+  animation: learning-search-spin 800ms linear infinite;
+}
+@keyframes learning-search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-search-spinner {
+    animation: none !important;
+  }
+}

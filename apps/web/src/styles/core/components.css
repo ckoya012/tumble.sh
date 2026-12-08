@@ -1,0 +1,575 @@
+@layer components {
+  .conversation-panel {
+    width: clamp(520px, 48vw, 720px);
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    border-right: 1px solid var(--ink);
+    background: var(--paper);
+    scroll-snap-align: start;
+  }
+  .panel-header {
+    padding: 1.3rem 2.3rem 1.45rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-header > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+  .panel-track[data-panel-count="1"] .panel-header > div,
+  .panel-track[data-panel-count="1"] .panel-header h2 {
+    max-width: 850px;
+    margin-inline: auto;
+  }
+  .panel-header span {
+    color: var(--signal);
+    font: 700 var(--text-14) var(--font-sans);
+    letter-spacing: 0.13em;
+  }
+  /* .panel-header i { width: 52px; height: 1px; display: block; background: var(--line); } */
+  .panel-header h2 {
+    max-width: 600px;
+    margin: 0.65rem 0 0;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .turns {
+    /* Contain absolutely positioned descendants (such as .sr-only labels) so they
+       cannot extend the hidden-overflow panel stage and let it scroll into blank space. */
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.85rem 2.3rem 4rem;
+    scrollbar-width: thin;
+  }
+  .panel-track[data-panel-count="1"] .turn {
+    max-width: 850px;
+    margin-inline: auto;
+  }
+  .turn {
+    padding-bottom: 2.3rem;
+  }
+  .turn + .turn {
+    padding-top: 2.3rem;
+    border-top: 1px solid var(--line);
+  }
+  .user-message {
+    max-width: 84%;
+    margin: 0 0 0.65rem auto;
+    padding: 0.85rem var(--space-16);
+  }
+  .user-message > span,
+  .speaker {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--signal);
+    font: 700 var(--text-14) var(--font-sans);
+    letter-spacing: 0.11em;
+  }
+  .user-prompt {
+    margin: 0;
+    font-size: var(--text-16);
+    line-height: 1.42;
+  }
+  .assistant-message {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .speaker {
+    color: var(--signal);
+  }
+  .answer-toolbar {
+    display: flex;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    margin-bottom: 0.4rem;
+  }
+  .answer-toolbar .speaker {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--text-16);
+  }
+  .answer-toolbar [role="status"] {
+    font-size: var(--text-14);
+    color: var(--faded);
+  }
+  .stop-button {
+    min-height: 44px;
+    flex: none;
+    border: 1px solid var(--signal-dark);
+    padding: var(--space-8) 0.85rem;
+    color: var(--paper-light);
+    background: var(--signal-dark);
+    font: 700 var(--text-14) var(--font-sans);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .stop-button:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+  }
+  .assistant-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* Do not reset every rendered Markdown element: that erases heading sizes and list markers. */
+  .assistant-copy > div {
+    color: inherit;
+    font: inherit;
+  }
+  .assistant-copy p {
+    margin: 0 0 1.15rem;
+  }
+  .assistant-copy :where(ul, ol, blockquote, pre, table) {
+    margin: 0 0 1.4rem;
+  }
+  .assistant-copy > div > :last-child {
+    margin-bottom: 0;
+  }
+  .assistant-copy strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .assistant-copy em {
+    font-style: italic;
+  }
+  .assistant-copy hr {
+    margin: var(--space-32) 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .assistant-copy :where([data-markdown="table"], [data-markdown="code-block"]) {
+    clear: both;
+    max-width: 100%;
+    margin: var(--space-24) 0;
+  }
+  .assistant-copy [data-markdown="table"] {
+    display: block;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--paper-light);
+  }
+  .assistant-copy [data-markdown="code-block"] {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-4);
+    background: var(--paper-light);
+  }
+  .assistant-copy [data-markdown="code-block"] pre {
+    margin: 0;
+    border: 0;
+  }
+  .assistant-copy [data-markdown="code-header"] {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: 0 var(--space-4) 0 var(--space-12);
+    border-bottom: 1px solid var(--line);
+    color: var(--faded);
+    font: var(--text-14) var(--font-sans);
+  }
+  .assistant-copy [data-code-action] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 0;
+    padding: var(--space-8) 0.6rem;
+    color: var(--ink);
+    background: transparent;
+    font: var(--text-14) var(--font-sans);
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .assistant-copy [data-code-action]:hover {
+      color: var(--signal-dark);
+      background: var(--paper-deep);
+    }
+  }
+  .assistant-copy [data-markdown="mermaid"] {
+    display: flex;
+    justify-content: center;
+    min-height: 7rem;
+    padding: var(--space-12);
+    overflow: auto;
+    --pele-bg: var(--paper-light);
+    --pele-fg: var(--ink);
+    --pele-muted: var(--faded);
+    --pele-line: var(--signal);
+    --pele-surface: var(--paper-deep);
+    --pele-surface-alt: var(--paper);
+    --pele-border: var(--ink);
+    --pele-accent: var(--signal);
+    --pele-font: var(--font-sans);
+    --pele-radius: 0.25rem;
+  }
+  .assistant-copy [data-markdown="mermaid"] svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .assistant-copy svg[data-markdown="math-display"] {
+    max-width: 100%;
+    /* Words pads display math vertically; WebKit then ignores the SVG viewBox and draws
+       the glyphs at their raw 1000px size over the answer. Its inline margin still spaces it. */
+    padding-block: 0;
+  }
+  .assistant-copy :where(ul, ol) {
+    padding-left: 1.6rem;
+    list-style-position: outside;
+  }
+  .assistant-copy ul {
+    list-style-type: disc;
+  }
+  .assistant-copy ol {
+    list-style-type: decimal;
+  }
+  .assistant-copy li {
+    padding: 0.15rem 0 0.15rem 0.15rem;
+  }
+  .assistant-copy li + li {
+    margin-top: 0.4rem;
+  }
+  .assistant-copy li::marker {
+    color: var(--signal);
+    font-weight: 700;
+  }
+  .assistant-copy li p {
+    display: inline;
+    margin: 0;
+  }
+  .assistant-copy :is(h1, h2, h3, h4, h5, h6) {
+    margin: var(--space-32) 0 0.8rem;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .assistant-copy h1 {
+    font-size: 1.85rem;
+  }
+  .assistant-copy h2 {
+    font-size: 1.55rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .assistant-copy h3 {
+    font-size: 1.3rem;
+    color: var(--signal-dark);
+  }
+  .assistant-copy :is(h4, h5, h6) {
+    font-size: var(--text-18);
+  }
+  /* Models often use a bold-only paragraph as a subtitle instead of Markdown # syntax. */
+  .assistant-copy p:has(> strong:only-child) {
+    margin: 1.75rem 0 0.55rem;
+    padding-left: 0.7rem;
+    border-left: 1px solid var(--line);
+    font-size: 1.17rem;
+    line-height: 1.35;
+  }
+  .assistant-copy blockquote {
+    padding-left: var(--space-16);
+    border-left: 1px solid var(--line);
+    color: var(--faded);
+    font-style: italic;
+  }
+  .assistant-copy :where(code, pre) {
+    font-size: 0.88em;
+  }
+  .assistant-copy code {
+    padding: 0.12em 0.3em;
+    background: var(--paper-deep);
+  }
+  .assistant-copy pre {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    padding: var(--space-16);
+    background: var(--paper-light);
+  }
+  .assistant-copy pre code {
+    padding: 0;
+    background: transparent;
+  }
+  .assistant-copy table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+  }
+  .assistant-copy :where(th, td) {
+    border: 1px solid var(--line);
+    padding: 0.45rem 0.55rem;
+    text-align: left;
+    /* Answers allow breaks anywhere; cells keep whole words and the table scrolls instead. */
+    overflow-wrap: normal;
+  }
+  .assistant-copy a {
+    color: var(--signal-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .concept {
+    display: inline;
+    border: 0;
+    border-bottom: 2px dotted var(--signal);
+    padding: 0 0.03em;
+    color: var(--signal-dark);
+    background: transparent;
+    font-weight: 700;
+    line-height: inherit;
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .concept:not(:disabled):hover {
+      color: var(--paper);
+      background: var(--signal-dark);
+    }
+  }
+  .concept:disabled {
+    border-color: var(--line);
+    color: var(--faded);
+    opacity: 0.7;
+  }
+  .stream-cursor {
+    width: 0.48em;
+    height: 1em;
+    display: inline-block;
+    margin-left: 0.18em;
+    vertical-align: -0.12em;
+    background: var(--signal);
+    animation: blink 0.85s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .turn-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+  }
+  .turn-action {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    border: 0;
+    border-radius: var(--radius-6);
+    margin-top: var(--space-8);
+    padding: 0;
+    color: var(--faded);
+    background: transparent;
+    cursor: pointer;
+  }
+  .turn-action svg {
+    display: block;
+  }
+  .turn-action:active {
+    color: var(--ink);
+    background: var(--paper-deep);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .turn-action:hover {
+      color: var(--ink);
+      background: var(--paper-deep);
+    }
+  }
+  .prompt-edit {
+    display: grid;
+    gap: var(--space-12);
+  }
+  .prompt-edit textarea {
+    width: 100%;
+    min-height: 96px;
+    max-height: 320px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    padding: var(--space-12);
+    color: var(--ink);
+    background: var(--paper-light);
+    font-size: var(--text-16);
+    line-height: var(--leading-normal);
+  }
+  .prompt-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-8);
+  }
+  .prompt-edit-actions button {
+    min-height: 36px;
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    background: var(--paper-light);
+    color: var(--ink);
+    font: 500 var(--text-14)/var(--leading-snug) var(--font-sans);
+    cursor: pointer;
+  }
+  .prompt-edit-actions .prompt-edit-send {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper-light);
+  }
+  .prompt-edit-actions button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .prompt-edit-cancel:hover {
+      background: var(--paper-deep);
+    }
+    .prompt-edit-send:not(:disabled):hover {
+      background: var(--faded);
+    }
+  }
+  .turn-error {
+    margin-top: var(--space-16);
+    padding: 0.8rem var(--space-16);
+    border-left: 2px solid var(--signal);
+    background: rgba(39, 99, 68, 0.06);
+  }
+  .turn-error p {
+    margin: 0;
+    color: var(--signal-dark);
+    font-size: var(--text-14);
+  }
+  .empty-turn {
+    color: var(--faded);
+    font: var(--text-14) var(--font-sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .composer {
+    padding: var(--space-16) 2.3rem calc(var(--space-20) + env(safe-area-inset-bottom, 0px));
+  }
+  .composer-surface {
+    min-width: 0;
+    padding: var(--space-8);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--paper-light);
+  }
+  .composer-surface:focus-within {
+    border-color: var(--faded);
+  }
+  .composer textarea {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    max-height: 180px;
+    resize: none;
+    border: 0;
+    padding: var(--space-12) var(--space-12) var(--space-8);
+    color: var(--ink);
+    background: transparent;
+    font-size: var(--text-16);
+    line-height: var(--leading-normal);
+  }
+  .composer textarea:focus {
+    outline: 0;
+  }
+  .composer textarea::placeholder {
+    color: var(--faded);
+  }
+  .composer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 var(--space-2) var(--space-2);
+  }
+  .composer-controls button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .composer-controls svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .composer-send {
+    color: var(--paper-light);
+    background: var(--ink);
+  }
+  .composer-controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .composer-send:hover:not(:disabled) {
+      background: var(--faded);
+    }
+  }
+
+  .read-only-note {
+    margin: 0;
+    padding: 1.35rem 2.3rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    color: var(--faded);
+    background: var(--paper-deep);
+    font: 700 var(--text-14) var(--font-sans);
+    letter-spacing: 0.12em;
+  }
+
+  .state-shell {
+    min-height: 100vh;
+    padding: clamp(var(--space-16), 4vw, 4rem);
+  }
+  .state-card {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .state-card h1 {
+    margin: 0.8rem 0;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .state-card p {
+    max-width: 520px;
+    color: var(--faded);
+    font-size: var(--text-16);
+    line-height: var(--leading-relaxed);
+  }
+  .survey-mark {
+    width: 64px;
+    height: 64px;
+    display: block;
+    border: 1px solid var(--ink);
+    border-radius: 45% 55%;
+    box-shadow:
+      inset 0 0 0 8px var(--paper),
+      inset 0 0 0 9px var(--signal),
+      inset 0 0 0 16px var(--paper),
+      inset 0 0 0 17px var(--ink);
+    animation: survey 2.6s linear infinite;
+  }
+  @keyframes survey {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

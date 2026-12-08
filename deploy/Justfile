@@ -1,0 +1,185 @@
+# Server-side recipes. `just deploy` on the laptop copies this file to /opt/tumble/Justfile on the
+# Hetzner VM. Run these on the VM from /opt/tumble, or from the laptop with `just remote <recipe>`.
+
+registry := env_var_or_default("TUMBLE_REGISTRY", "654654478678.dkr.ecr.us-east-1.amazonaws.com")
+region := env_var_or_default("AWS_REGION", "us-east-1")
+current_tag := `cat .deploy-tag 2>/dev/null || echo latest`
+
+export TUMBLE_REGISTRY := registry
+
+default:
+    @just --list
+
+# Log Docker into ECR. Tokens last 12 hours, so every deploy logs in again.
+ecr-login:
+    @aws ecr get-login-password --region {{region}} | docker login --username AWS --password-stdin {{registry}} >/dev/null
+    @echo "Logged in to {{registry}}"
+
+# Pull and start the app at TAG and wait until it's healthy. Restores the previous tag if it isn't.
+deploy tag="latest": ecr-login
+    #!/usr/bin/env bash
+    set -euo pipefail
+    previous="{{current_tag}}"
+    echo "Deploying tumble:{{tag}} (previous: $previous)"
+    TUMBLE_TAG="{{tag}}" docker compose pull app
+    TUMBLE_TAG="{{tag}}" docker compose up -d app
+    if just wait-healthy; then
+        echo "{{tag}}" > .deploy-tag
+        echo "Deployed tumble:{{tag}}"
+    else
+        echo "tumble:{{tag}} is unhealthy; restoring tumble:$previous" >&2
+        TUMBLE_TAG="$previous" docker compose up -d app
+        just wait-healthy || echo "Previous tag is unhealthy too; check: just logs" >&2
+        exit 1
+    fi
+
+# Wait up to 60 seconds for the app to answer /api/ready.
+wait-healthy:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for _ in $(seq 1 30); do
+        if curl -fsS -o /dev/null --max-time 2 http://127.0.0.1/api/ready; then
+            echo "App is ready"
+            exit 0
+        fi
+        sleep 2
+    done
+    echo "App did not become ready within 60 seconds" >&2
+    exit 1
+
+# Show the running containers and the deployed tag.
+status:
+    @echo "Deployed tag: {{current_tag}}"
+    @docker compose ps
+
+# Follow the app logs.
+logs:
+    docker compose logs -f --tail 100 app
+
+# ── Ingestion ──
+# Commands run in the tumble-ingestion image at the deployed tag (.deploy-tag), never `latest`
+# once a deploy has happened. Credentials come from .env (see compose.yaml); the KB config is
+# ./ingestion/config/knowledge-platform.json and state lives in ./ingestion/state.
+# HN and GitHub each hold a host lock, so overlapping runs skip instead of failing on the lease.
+
+hn_target := env_var_or_default("HN_TARGET_ID", "hn-te3small-256-v1")
+github_target := env_var_or_default("GITHUB_TARGET_ID", "github-te3small-256-v1")
+hn_lock := "/var/lock/tumble-hn.lock"
+# Item IDs per HN window: each window is fetched and built before the next one starts,
+# so a smaller value lowers the queued work in PostgreSQL and what a stopped run leaves behind.
+hn_batch_size := env_var_or_default("HN_BATCH_SIZE", "1000")
+# When cron starts `hn-hourly` (UTC), and how many minutes after its start the backfill slice stops.
+# Keep the slot shorter than the cron interval; an overlapping start skips on the HN lock.
+hn_cron := env_var_or_default("HN_CRON", "5 * * * *")
+hn_slot_minutes := env_var_or_default("HN_SLOT_MINUTES", "50")
+# How incremental runs embed new chunks: `sync` publishes them in the same run (fresh results),
+# `batch` uses the cheaper OpenAI Batch API and publishes a run later. Backfills always use batch.
+hn_embeddings := env_var_or_default("HN_EMBEDDINGS", "sync")
+trending_embeddings := env_var_or_default("TRENDING_EMBEDDINGS", "sync")
+github_lock := "/var/lock/tumble-github.lock"
+ingest := "docker compose run --rm -T ingestion"
+
+# Pull the ingestion image for the deployed tag if it is not present yet.
+ingestion-image:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    image="{{registry}}/tumble-ingestion:{{current_tag}}"
+    if ! docker image inspect "$image" >/dev/null 2>&1; then
+        just ecr-login
+        TUMBLE_TAG="{{current_tag}}" docker compose pull ingestion
+    fi
+
+# Free and read-only: validate the KB config and print both target reports.
+ingest-check: ingestion-image
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} tumble-ops --root /app validate-config
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} hn-collection --root /app report --target-id {{hn_target}}
+    @echo "GitHub target {{github_target}}: see 'just github-report'"
+
+# Print a target's identity for review; add `--execute` to register it (once, before the first run).
+provision-target kb target *flags: ingestion-image
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} tumble-ops --root /app provision-target --kb {{kb}} --target-id {{target}} {{flags}}
+
+# Scheduled by cron (HN_CRON, default hourly at :05): HN incremental from its saved cursor until
+# caught up, then a backfill slice that stops HN_SLOT_MINUTES (default 50) after this run started.
+# Both work in batches of HN_BATCH_SIZE item IDs.
+hn-hourly: ingestion-image
+    #!/usr/bin/env bash
+    set -euo pipefail
+    exec 9>{{hn_lock}}
+    flock -n 9 || { echo "hn: previous run still active, skipping"; exit 0; }
+    stop_at="$(date -u -d "+{{hn_slot_minutes}} minutes" +%Y-%m-%dT%H:%M:%SZ)"
+    echo "hn-hourly $(date -u +%FT%TZ): incremental, batches of {{hn_batch_size}}"
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} hn-collection --root /app incremental --target-id {{hn_target}} --batch-size {{hn_batch_size}} --embeddings {{hn_embeddings}}
+    if [[ "$(date -u +%s)" -lt "$(date -u -d "$stop_at" +%s)" ]]; then
+        echo "hn-hourly $(date -u +%FT%TZ): backfill until $stop_at"
+        TUMBLE_TAG="{{current_tag}}" {{ingest}} hn-collection --root /app backfill --target-id {{hn_target}} --batch-size {{hn_batch_size}} --stop-at "$stop_at"
+    else
+        echo "hn-hourly: incremental finished after $stop_at; backfill slice skipped this run"
+    fi
+
+# Scheduled hourly by cron, and on demand: HN incremental only, under the HN lock. New threads are
+# embedded synchronously and published in the same run (HN_EMBEDDINGS, default sync). Pass
+# --dry-run to only print the plan. Set HN_BATCH_SIZE to change the batch size.
+hn-incremental *flags: ingestion-image
+    #!/usr/bin/env bash
+    set -euo pipefail
+    exec 9>{{hn_lock}}
+    flock -n 9 || { echo "hn: another HN run is active" >&2; exit 1; }
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} hn-collection --root /app incremental --target-id {{hn_target}} --batch-size {{hn_batch_size}} --embeddings {{hn_embeddings}} {{flags}}
+
+# On demand: a detached backfill with no stop time; hourly runs skip until it finishes.
+hn-backfill: ingestion-image
+    #!/usr/bin/env bash
+    set -euo pipefail
+    read -r -p "Backfill holds the HN lock until it finishes (days or more); hourly runs skip meanwhile. Continue? [y/N] " answer
+    [[ "$answer" == [yY] ]] || { echo "Cancelled"; exit 1; }
+    mkdir -p /var/log/tumble
+    if ! flock -n {{hn_lock}} true; then echo "hn: another HN run is active" >&2; exit 1; fi
+    TUMBLE_TAG="{{current_tag}}" setsid nohup flock -n {{hn_lock}} \
+        docker compose run --rm -T --name tumble-hn-backfill ingestion \
+        hn-collection --root /app backfill --target-id {{hn_target}} --batch-size {{hn_batch_size}} \
+        >> /var/log/tumble/hn-backfill.log 2>&1 < /dev/null &
+    echo "Backfill started; follow it with: just hn-backfill-logs"
+
+# Follow the detached backfill's log.
+hn-backfill-logs:
+    tail -f /var/log/tumble/hn-backfill.log
+
+# Stop the detached backfill gracefully: it finishes its current step and releases the lease.
+hn-backfill-stop:
+    docker stop -t 900 tumble-hn-backfill
+
+# Read-only HN progress: cursors, thread and job counts, blocked threads, pause state.
+hn-report: ingestion-image
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} hn-collection --root /app report --target-id {{hn_target}}
+
+# Scheduled daily: collect GitHub Trending READMEs and publish them in the same run (embedded
+# synchronously; TRENDING_EMBEDDINGS=batch to use the Batch API). Pass --discover-only to skip publishing.
+github-trending *flags: ingestion-image
+    #!/usr/bin/env bash
+    set -euo pipefail
+    exec 9>{{github_lock}}
+    flock -n 9 || { echo "github: previous run still active, skipping"; exit 0; }
+    # --discover-only overrides --execute, so the same recipe covers both.
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} github-collection --root /app trending --target-id {{github_target}} --max-repos 100 --execute --embeddings {{trending_embeddings}} {{flags}}
+
+# On demand: backfill GitHub repositories above a star threshold into the trending target.
+# Example: just github-backfill --max-repos 50   (add --dry-run to only search)
+github-backfill *flags: ingestion-image
+    #!/usr/bin/env bash
+    set -euo pipefail
+    exec 9>{{github_lock}}
+    flock -n 9 || { echo "github: another GitHub run is active" >&2; exit 1; }
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} github-collection --root /app backfill --target-id {{github_target}} {{flags}}
+
+# Read-only GitHub target status.
+github-report: ingestion-image
+    TUMBLE_TAG="{{current_tag}}" {{ingest}} hn-collection --root /app ingestion-admin --config /config/knowledge-platform.json --kb github_trending --target-id {{github_target}} --profile supplied status
+
+# Print the crontab entries to install with `crontab -e` (UTC). Create /var/log/tumble first.
+# The HN entry uses HN_CRON, HN_BATCH_SIZE and HN_SLOT_MINUTES as set when this runs, for example
+# `HN_CRON='5 */2 * * *' HN_SLOT_MINUTES=110 HN_BATCH_SIZE=500 just print-crontab`.
+print-crontab:
+    @echo 'PATH=/usr/local/bin:/usr/bin:/bin'
+    @echo '{{hn_cron}}  cd /opt/tumble && HN_BATCH_SIZE={{hn_batch_size}} HN_SLOT_MINUTES={{hn_slot_minutes}} just hn-hourly >> /var/log/tumble/hn-hourly.log 2>&1'
+    @echo '20 6 * * * cd /opt/tumble && just github-trending >> /var/log/tumble/github-trending.log 2>&1'

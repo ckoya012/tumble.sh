@@ -1,0 +1,390 @@
+/* Rendered in a portal to avoid clipping inside scrolling conversation panels. */
+.selection-prompt {
+  position: fixed;
+  z-index: var(--z-floating);
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 3px 12px #0002;
+  font: var(--text-14) var(--font-sans);
+}
+.selection-prompt p {
+  max-width: 200px;
+  margin: var(--space-4) var(--space-8);
+  font-size: var(--text-12);
+}
+.selection-prompt > div {
+  display: flex;
+  gap: var(--space-4);
+}
+.selection-prompt button {
+  min-height: 36px;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.selection-prompt button:first-child {
+  background: var(--signal-dark);
+  color: var(--paper-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .selection-prompt button:hover {
+    filter: brightness(0.9);
+  }
+}
+.selection-prompt button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.concept {
+  user-select: text;
+  -webkit-user-select: text;
+  text-underline-offset: 0.2em;
+}
+.concept:focus-visible,
+.selection-prompt button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* Words code blocks: highlighted tokens carry inline colors from the github-light theme. */
+.assistant-copy [data-markdown="code-block"] pre {
+  padding: var(--space-16);
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.assistant-copy [data-markdown="code-block"] code {
+  font:
+    var(--text-14)/1.7 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  white-space: pre;
+}
+
+/* GFM task checkboxes are answer content, not editable application controls. */
+.assistant-copy li:has(> input[type="checkbox"]:first-child) {
+  list-style: none;
+}
+.assistant-copy li > input[type="checkbox"]:first-child {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.4rem 0 0;
+  vertical-align: -0.1em;
+  accent-color: var(--signal);
+}
+
+/* Never expose raw markdown while the lazy answer renderer initializes. */
+.answer-loading {
+  min-height: 7rem;
+  padding-block: var(--space-4);
+}
+.answer-loading-label {
+  color: var(--faded);
+  font-size: var(--text-13);
+}
+.answer-loading-lines {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+.answer-loading-lines span {
+  display: block;
+  height: 0.75rem;
+  border-radius: var(--radius-4);
+  background: var(--paper-deep);
+}
+.answer-loading-lines span:nth-child(2) {
+  width: 92%;
+}
+.answer-loading-lines span:last-child {
+  width: 65%;
+}
+
+/* Spacing belongs to the action row, not differently nested buttons. */
+.turn-actions .turn-action {
+  display: inline-grid;
+  align-items: center;
+  margin-top: 0;
+  line-height: var(--leading-snug);
+}
+
+.knowledge-picker {
+  display: grid;
+  gap: var(--space-8);
+  margin: var(--space-16) 0;
+}
+.knowledge-picker select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  padding: var(--space-10) var(--space-12);
+  background: var(--paper-light);
+  color: var(--ink);
+  font: inherit;
+}
+.knowledge-picker p {
+  margin: 0;
+  color: var(--faded);
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+}
+.answer-sources {
+  margin-top: var(--space-20);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-14);
+  max-width: 72ch;
+}
+.answer-sources summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  cursor: pointer;
+  color: var(--signal);
+  font-weight: 600;
+  min-height: 32px;
+  /* The same chevron as the dropdowns replaces the native text triangle. */
+  list-style: none;
+}
+.answer-sources summary::-webkit-details-marker {
+  display: none;
+}
+.answer-sources-chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-90deg);
+  transition: transform 150ms var(--ease-out);
+}
+.answer-sources[open] .answer-sources-chevron {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer-sources-chevron {
+    transition: none;
+  }
+}
+.answer-sources p,
+.source-empty {
+  color: var(--faded);
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+}
+.answer-sources ol {
+  padding-left: var(--space-20);
+}
+.answer-sources li {
+  margin: var(--space-16) 0;
+  overflow-wrap: anywhere;
+}
+.answer-sources a {
+  color: var(--signal);
+  text-underline-offset: 3px;
+}
+.answer-sources .source-discussion {
+  display: block;
+  margin-top: var(--space-4);
+  font-size: var(--text-13);
+}
+.answer-sources blockquote {
+  margin: var(--space-8) 0 0;
+  color: var(--faded);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.answer-sources blockquote code {
+  padding: 1px var(--space-4);
+  border-radius: 3px;
+  background: var(--paper-deep);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+}
+.answer-sources blockquote a {
+  color: var(--signal);
+  text-decoration: underline;
+}
+
+.workspace-shell > .workspace-header {
+  grid-row: 1;
+}
+.workspace-shell > .notice {
+  grid-row: 2;
+}
+.workspace-shell > .panel-stage {
+  grid-row: 3;
+}
+
+/* Small answer-version navigation, with full-size keyboard/touch hit areas. */
+.answer-version-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  color: var(--faded);
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+}
+.answer-version-pager > span {
+  min-width: 2.5rem;
+  text-align: center;
+}
+.answer-version-pager button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-6);
+  background: transparent;
+  color: var(--faded);
+  cursor: pointer;
+}
+.answer-version-pager svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.answer-version-pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.answer-version-note {
+  display: block;
+  margin: var(--space-4) 0 0;
+  color: var(--faded);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+}
+.answer-version-note button {
+  min-height: 32px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--signal);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .answer-version-pager button:hover:not(:disabled) {
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+}
+@media (pointer: coarse) {
+  .answer-version-pager button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .answer-version-note button {
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .composer-controls button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Quiet answer provenance; only explicitly time-sensitive no-match answers warn. */
+.answer-grounding {
+  margin-block: var(--space-12);
+}
+.answer-grounding-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-6);
+  background: var(--paper);
+  color: var(--faded);
+  font: inherit;
+  font-size: var(--text-12);
+  font-weight: 500;
+  cursor: pointer;
+}
+.answer-grounding-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.answer-grounding-tags > [role="listitem"] {
+  min-width: 0;
+  max-width: 100%;
+}
+.answer-grounding-tags .answer-grounding-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.answer-grounding-tooltip {
+  position: fixed;
+  z-index: var(--z-floating-tooltip);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  background: var(--ink);
+  color: var(--paper-light);
+  font-size: var(--text-13);
+  line-height: var(--leading-normal);
+  box-shadow: var(--shadow-menu);
+}
+@media (hover: hover) and (pointer: fine) {
+  button.answer-grounding-label:hover {
+    color: var(--ink);
+    background: var(--paper-deep);
+  }
+}
+@media (pointer: coarse) {
+  .answer-grounding-label {
+    min-height: 44px;
+  }
+}
+
+.summary-loading-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.summary-loading-spinner {
+  flex: none;
+  animation: learning-search-spin 800ms linear infinite;
+}
+
+/* After a follow-up is sent here, the newest turn fills the panel so its prompt can sit at
+   the top while the answer streams. Reopened chats keep their natural end. */
+.turns {
+  /* Size containment is safe: the panel grid already sizes this list, not its content.
+     Set up front, because WebKit resolves a newly added container one layout late. */
+  container-type: size;
+}
+.turns[data-follow-up] > .turn:last-of-type {
+  /* Percentages do not resolve against this grid-sized scroller in WebKit; cqh does.
+     The extra 2.3rem matches .turn + .turn's top padding above the prompt. */
+  min-height: calc(100cqh + 2.3rem);
+}

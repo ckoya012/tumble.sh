@@ -1,0 +1,3 @@
+/* Cascade layer order. Words is declared first by its import in styles.css. */
+@layer ui-sdk;
+@layer reset, base, landing, workspace, components, responsive;

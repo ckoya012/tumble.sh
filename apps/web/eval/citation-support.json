@@ -1,0 +1,55 @@
+{
+  "description": "Offline conservative citation-support checks. Exact passage matching is not truth verification; paraphrases and unsupported statements require review.",
+  "cases": [
+    {
+      "id": "supported-extract",
+      "claim": "Ubuntu package updates are measured from public disclosure.",
+      "number": 1,
+      "url": "https://example.org/security",
+      "expected": "extractive_match"
+    },
+    {
+      "id": "unsupported-recommendation",
+      "claim": "Ubuntu is always the most secure distribution.",
+      "number": 1,
+      "url": "https://example.org/security",
+      "expected": "needs_review"
+    },
+    {
+      "id": "contradiction",
+      "claim": "Ubuntu package updates are never measured from public disclosure.",
+      "number": 1,
+      "url": "https://example.org/security",
+      "expected": "needs_review"
+    },
+    {
+      "id": "paraphrase-not-mechanically-proven",
+      "claim": "The timer starts when the vulnerability becomes public.",
+      "number": 1,
+      "url": "https://example.org/security",
+      "expected": "needs_review"
+    },
+    {
+      "id": "wrong-url",
+      "claim": "Ubuntu package updates are measured from public disclosure.",
+      "number": 1,
+      "url": "https://evil.example/security",
+      "expected": "invalid_reference"
+    },
+    {
+      "id": "unknown-number",
+      "claim": "Ubuntu package updates are measured from public disclosure.",
+      "number": 2,
+      "url": "https://example.org/security",
+      "expected": "invalid_reference"
+    },
+    {
+      "id": "no-evidence",
+      "claim": "Ubuntu package updates are measured from public disclosure.",
+      "number": 1,
+      "url": "https://example.org/security",
+      "empty_sources": true,
+      "expected": "invalid_reference"
+    }
+  ]
+}

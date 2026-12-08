@@ -1,0 +1,29 @@
+/* Saved sharing entries also provide direct access to their conversation path. */
+.share-path-info {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-block: var(--space-10);
+}
+.share-path-link {
+  color: var(--signal-dark);
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.share-path-info time {
+  color: var(--faded);
+  font-size: var(--text-12);
+}
+.share-path-link:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .share-path-link:hover {
+    color: var(--ink);
+  }
+}

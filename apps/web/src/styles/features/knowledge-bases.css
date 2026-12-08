@@ -1,0 +1,232 @@
+/* Searchable, multi-source knowledge selection shared by entry and chat. */
+.kb-select {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.kb-select-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 48px;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-10);
+  background: var(--paper-light);
+}
+.kb-select:focus-within .kb-select-control,
+.kb-select:has([aria-expanded="true"]) .kb-select-control {
+  border-color: var(--signal);
+  outline: 2px solid var(--signal);
+  outline-offset: -1px;
+}
+.kb-select-trigger:focus-visible {
+  outline: none;
+}
+.kb-select:has([aria-expanded="true"]) .kb-select-control {
+  border-radius: var(--radius-10) var(--radius-10) 0 0;
+}
+.kb-select-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 100%;
+  padding-left: var(--space-10);
+  border-radius: var(--radius-6);
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-size: var(--text-14);
+  overflow-wrap: anywhere;
+}
+.kb-select-chip button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.kb-select-trigger {
+  flex: 1 1 160px;
+  width: 0;
+  min-width: min(160px, 100%);
+  min-height: 44px;
+  padding: var(--space-4) var(--space-6);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-16);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* With chips showing, the trigger is only the chevron and can sit beside them. */
+.kb-select-trigger:has(> .sr-only) {
+  flex: 1 1 44px;
+  min-width: 44px;
+}
+.kb-select-trigger [data-placeholder] {
+  color: var(--faded);
+}
+.kb-select-chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--faded);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kb-select-trigger[aria-expanded="true"] .kb-select-chevron {
+  transform: rotate(180deg);
+}
+.kb-select-options {
+  min-width: 0;
+  margin: 0;
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: calc(100% - 1px);
+  left: -1px;
+  width: calc(100% + 2px);
+  max-height: 260px;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 2px solid var(--signal);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-10) var(--radius-10);
+  background: var(--paper-light);
+}
+.kb-select-options .kb-select-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-10);
+  border: 0;
+  border-radius: var(--radius-6);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: 500 var(--text-14)/var(--leading-normal) var(--font-sans);
+  cursor: pointer;
+}
+.kb-select-option small {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--faded);
+  font-size: var(--text-13);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+}
+.kb-select-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.kb-select-options p {
+  margin: var(--space-10);
+  font-size: var(--text-14);
+  color: var(--faded);
+}
+
+.kb-popover:has(.kb-select-options) {
+  overflow: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kb-select-option:not(:disabled):hover,
+  .kb-select-chip button:not(:disabled):hover {
+    background: var(--paper-deep);
+  }
+}
+
+.kb-select-done {
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--signal);
+  font: 500 var(--text-14)/var(--leading-normal) var(--font-sans);
+  cursor: pointer;
+}
+
+.help-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.help-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(720px, calc(100dvh - 48px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-16);
+  background: var(--paper-light);
+  color: var(--ink);
+}
+.help-dialog::backdrop {
+  background: var(--scrim);
+}
+.help-dialog-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-light);
+}
+.help-dialog-header h2 {
+  margin: 0;
+  font-size: var(--text-18);
+  line-height: var(--leading-snug);
+}
+.help-dialog-header button {
+  min-height: 44px;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--ink);
+}
+.help-dialog-body {
+  padding: var(--space-8) var(--space-24) var(--space-24);
+}
+.help-dialog-body section {
+  margin-top: var(--space-20);
+}
+.help-dialog-body h3 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-16);
+}
+.help-dialog-body p {
+  margin: var(--space-8) 0 0;
+  color: var(--faded);
+  font-size: var(--text-14);
+  line-height: 1.65;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kb-select-control:hover {
+    border-color: var(--signal);
+    outline: 2px solid var(--signal);
+    outline-offset: -1px;
+  }
+}

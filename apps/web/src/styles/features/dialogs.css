@@ -1,0 +1,224 @@
+/* Ephemeral sharing feedback overlays the workspace without shifting breadcrumbs. */
+.workspace-toast,
+.saved-chat-toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(36rem, calc(100vw - 2rem));
+  overflow-wrap: anywhere;
+  width: max-content;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--ink);
+  color: var(--paper-light);
+  box-shadow: var(--shadow-menu);
+  font-size: var(--text-14);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+  pointer-events: none;
+}
+
+/* Native dialog supplies the top layer, focus containment and an inert background. */
+.delete-chat-dialog {
+  width: min(460px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-16);
+  background: var(--paper-light);
+  color: var(--ink);
+  box-shadow: var(--shadow-dialog);
+  overflow-y: auto;
+}
+.delete-chat-dialog::backdrop {
+  background: var(--scrim);
+}
+.delete-chat-content {
+  padding: var(--space-32);
+}
+.delete-chat-content h2 {
+  margin: 0;
+  font-size: var(--text-24);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.delete-chat-topic {
+  margin: var(--space-20) 0;
+  padding: 0.875rem var(--space-16);
+  border-radius: var(--radius-8);
+  background: var(--paper);
+  font-size: var(--text-15);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+  max-height: 8rem;
+  overflow-y: auto;
+}
+.delete-chat-content > #delete-chat-description {
+  color: var(--faded);
+  font-size: var(--text-15);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+.delete-chat-error {
+  margin: var(--space-16) 0 0;
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+.delete-chat-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  margin-top: 1.75rem;
+}
+.delete-chat-actions button {
+  min-height: 44px;
+  padding: var(--space-10) var(--space-16);
+  border-radius: var(--radius-8);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+.delete-chat-cancel {
+  color: var(--ink);
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+}
+.delete-chat-confirm {
+  color: var(--paper-light);
+  background: var(--ink);
+  border: 1px solid transparent;
+}
+.delete-chat-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+@media (hover: hover) and (pointer: fine) {
+  .delete-chat-cancel:hover:not(:disabled) {
+    background: var(--paper);
+  }
+  .delete-chat-confirm:hover:not(:disabled) {
+    background: var(--signal-dark);
+  }
+}
+@media (max-width: 560px) {
+  .delete-chat-content {
+    padding: var(--space-24);
+  }
+  .delete-chat-actions button {
+    flex: 1;
+  }
+}
+html:has(.delete-chat-dialog[open]) {
+  overflow: hidden;
+}
+
+.saved-chat-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.saved-chat-toast svg {
+  flex: none;
+}
+
+/* Longer exploration action labels must still fit narrow confirmation dialogs. */
+.delete-chat-actions {
+  flex-wrap: wrap;
+}
+
+/* One icon-only dismissal control; opaque sticky headers keep it reachable. */
+button.modal-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+button.modal-close svg {
+  display: block;
+  flex: none;
+}
+button.modal-close:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+button.modal-close:active:not(:disabled) {
+  background: var(--paper-deep);
+}
+.learning-dialog > header,
+.help-dialog-header,
+.conversation-map-header,
+.learning-search-controls,
+.delete-chat-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper-light);
+  flex-shrink: 0;
+}
+.learning-dialog > header > h2,
+.help-dialog-header > h2,
+.conversation-map-header > div,
+.delete-chat-header > h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.learning-drawer > .learning-sidebar-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.delete-chat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-24) var(--space-32) var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+.delete-chat-header h2 {
+  margin: 0;
+  font-size: var(--text-24);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.delete-chat-content {
+  padding-top: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  button.modal-close:hover:not(:disabled) {
+    background: var(--paper-deep);
+  }
+}
+@media (max-width: 560px) {
+  .delete-chat-header {
+    padding: var(--space-20) var(--space-24) var(--space-16);
+  }
+}
+.help-dialog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.learning-dialog > header,
+.help-dialog-header,
+.conversation-map-header,
+.delete-chat-header {
+  align-items: flex-start;
+}

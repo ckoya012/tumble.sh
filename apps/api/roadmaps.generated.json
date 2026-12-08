@@ -1,0 +1,2291 @@
+{
+  "format_version": 1,
+  "roadmaps": [
+    {
+      "id": "end-to-end-project",
+      "progressId": "devops",
+      "version": 3,
+      "kind": "project",
+      "title": "Build and Deploy",
+      "description": "Build a small app, put it online, and learn to look after it. One step at a time.",
+      "sections": [
+        {
+          "id": "start",
+          "title": "Start here",
+          "objective": "Choose a small app to build and release.",
+          "guidance": "No operations experience needed. Use the same small app throughout this path.",
+          "practice": "Sketch a simple notes app and list what it needs to run.",
+          "topics": [
+            {
+              "id": "start/project",
+              "title": "Your practice app",
+              "objective": "A small app gives you one project to follow through the whole path.",
+              "description": "Choose one manageable learning project"
+            }
+          ]
+        },
+        {
+          "id": "setup",
+          "title": "Set up your computer",
+          "objective": "The tools and settings your app needs on your computer.",
+          "guidance": "Work on your own computer or a disposable virtual machine. You do not need a cloud account yet.",
+          "practice": "Create a project folder and check that your tools run from the terminal.",
+          "topics": [
+            {
+              "id": "setup/dependencies",
+              "title": "Installing dependencies",
+              "objective": "Dependencies are the runtimes and packages your app needs.",
+              "description": "Install packages your app needs"
+            },
+            {
+              "id": "setup/environment",
+              "title": "Set local variables",
+              "objective": "Local variables supply the settings your app needs on your computer.",
+              "description": "Supply settings for local development"
+            }
+          ]
+        },
+        {
+          "id": "code",
+          "title": "Write and save code",
+          "objective": "Small programs and a history of your code changes.",
+          "guidance": "Python is a starting option; use a language you already know if you prefer.",
+          "practice": "Save a working program in a Git repository with a short README.",
+          "topics": [
+            {
+              "id": "code/git",
+              "title": "Save your first commit",
+              "objective": "A first commit records a working version of your app that you can return to.",
+              "description": "Record a recoverable code snapshot"
+            },
+            {
+              "id": "code/github",
+              "title": "Push your code",
+              "objective": "A remote repository keeps your app changes available for review and deployment.",
+              "description": "Back up code for collaboration"
+            },
+            {
+              "id": "code/scripts",
+              "title": "Add a run script",
+              "objective": "A run script starts your app with one repeatable command.",
+              "description": "Start your app consistently locally"
+            },
+            {
+              "id": "code/readme",
+              "title": "Writing a README",
+              "objective": "A README explains what a project does and how to run it.",
+              "description": "Explain project setup for others"
+            }
+          ]
+        },
+        {
+          "id": "app",
+          "title": "Build a small app",
+          "objective": "The server, database and settings behind a working app.",
+          "guidance": "Keep the feature small. An existing starter app is fine if you want to focus on delivery.",
+          "practice": "Run a local notes app that can save and retrieve a sample note.",
+          "topics": [
+            {
+              "id": "app/http",
+              "title": "Add an API route",
+              "objective": "An API route gives your app a way to receive a request and return a result.",
+              "description": "Receive requests and return results"
+            },
+            {
+              "id": "app/database",
+              "title": "Save a record",
+              "objective": "Saving a sample record checks that your app can read and write its database.",
+              "description": "Persist data in your database"
+            },
+            {
+              "id": "app/settings",
+              "title": "Load app settings",
+              "objective": "Loading settings from configuration keeps your app code reusable across environments.",
+              "description": "Separate configuration from application code"
+            },
+            {
+              "id": "app/local",
+              "title": "Running your app locally",
+              "objective": "A local run lets you check your app before putting it online.",
+              "description": "Check behavior before deploying online"
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test your app",
+          "objective": "Checks that catch mistakes before a change is shared.",
+          "guidance": "Start with a few useful checks. You do not need to test every possible situation at once.",
+          "practice": "Add a check that catches a broken change and passes after you fix it.",
+          "topics": [
+            {
+              "id": "tests/manual",
+              "title": "Manual testing",
+              "objective": "Manual testing checks the app by following a few user actions.",
+              "description": "Check behavior through user actions"
+            },
+            {
+              "id": "tests/unit",
+              "title": "Unit tests",
+              "objective": "A unit test checks one small piece of code in isolation.",
+              "description": "Verify individual pieces of code"
+            },
+            {
+              "id": "tests/integration",
+              "title": "Integration tests",
+              "objective": "An integration test checks that parts of an app work together.",
+              "description": "Check connected components work together"
+            },
+            {
+              "id": "tests/lint",
+              "title": "Code checks",
+              "objective": "Formatters and linters catch common code mistakes before review.",
+              "description": "Catch common mistakes before review"
+            },
+            {
+              "id": "tests/errors",
+              "title": "Reading test failures",
+              "objective": "Test failures provide clues about what broke and where to look.",
+              "description": "Find causes behind failing checks"
+            }
+          ]
+        },
+        {
+          "id": "docker",
+          "title": "Package with Docker",
+          "objective": "A portable package for your app and its dependencies.",
+          "guidance": "Learn one container tool first. Docker packages your app; it does not remove the need to understand it.",
+          "practice": "Build a Docker image and run your app without relying on your local language setup.",
+          "topics": [
+            {
+              "id": "docker/dockerfile",
+              "title": "Writing a Dockerfile",
+              "objective": "A Dockerfile describes how to build an image for your app.",
+              "description": "Define repeatable application image builds"
+            },
+            {
+              "id": "docker/running",
+              "title": "Start your app container",
+              "objective": "Starting the app image checks that its packaged files and settings work together.",
+              "description": "Verify your packaged app runs"
+            },
+            {
+              "id": "docker/storage",
+              "title": "Connect ports and storage",
+              "objective": "A published port exposes your app while a volume keeps its data after a restart.",
+              "description": "Expose services and preserve data"
+            },
+            {
+              "id": "docker/compose",
+              "title": "Run app and database",
+              "objective": "One Compose configuration starts your app and database with matching settings.",
+              "description": "Start related services together locally"
+            }
+          ]
+        },
+        {
+          "id": "checks",
+          "title": "Automate checks",
+          "objective": "Automatic checks and builds for every code change.",
+          "guidance": "Use one simple pipeline. Keep credentials out of logs and give jobs only the access they need.",
+          "practice": "Create a GitHub Actions workflow that tests your app on a pull request.",
+          "topics": [
+            {
+              "id": "checks/actions",
+              "title": "Create a workflow",
+              "objective": "A repository workflow runs your app checks when a code change is submitted.",
+              "description": "Automate checks on code changes"
+            },
+            {
+              "id": "checks/tests",
+              "title": "Run tests automatically",
+              "objective": "Automatic tests check changes in a clean, repeatable environment.",
+              "description": "Catch regressions on every change"
+            },
+            {
+              "id": "checks/build",
+              "title": "Build automatically",
+              "objective": "An automatic build produces a versioned app or container image.",
+              "description": "Produce deployable output without intervention"
+            },
+            {
+              "id": "checks/artifacts",
+              "title": "Save your build",
+              "objective": "A saved build lets deployment use the same output that passed its checks.",
+              "description": "Preserve verified output for deployment"
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "title": "Put your app online",
+          "objective": "A place to host your app and a way for people to reach it.",
+          "guidance": "Start with one host or managed platform. Check pricing first and remove practice resources afterward.",
+          "practice": "Deploy a small test version, or rehearse the same steps on a local virtual machine.",
+          "topics": [
+            {
+              "id": "deploy/hosting",
+              "title": "Choosing a host",
+              "objective": "A host provides the compute and network access your app needs online.",
+              "description": "Choose where your app runs"
+            },
+            {
+              "id": "deploy/ssh",
+              "title": "Connect to your host",
+              "objective": "An authenticated server connection lets you inspect and deploy your app.",
+              "description": "Access your deployment machine securely"
+            },
+            {
+              "id": "deploy/dns",
+              "title": "Point your domain",
+              "objective": "A DNS record sends visitors using your domain name to your app host.",
+              "description": "Connect your domain to hosting"
+            },
+            {
+              "id": "deploy/https",
+              "title": "Enable HTTPS",
+              "objective": "A valid certificate gives your deployed app an encrypted browser connection.",
+              "description": "Encrypt connections to your app"
+            },
+            {
+              "id": "deploy/first",
+              "title": "Your first deployment",
+              "objective": "Deployment starts a checked version of your app on a host.",
+              "description": "Publish your first working version"
+            }
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "Update your app safely",
+          "objective": "New releases with a way back if something goes wrong.",
+          "guidance": "Practice on a test deployment, not a real production service. Never paste real secrets into chat.",
+          "practice": "Release a small change and then practice returning to the previous working version.",
+          "topics": [
+            {
+              "id": "updates/pipeline",
+              "title": "A deployment pipeline",
+              "objective": "A deployment pipeline connects checks, a release and a success check.",
+              "description": "Connect checks builds and releases"
+            },
+            {
+              "id": "updates/environments",
+              "title": "Separate test and live",
+              "objective": "Separate settings and data let you check a release before real users see it.",
+              "description": "Keep experiments away from users"
+            },
+            {
+              "id": "updates/settings",
+              "title": "Configure your release",
+              "objective": "Release settings connect a deployed app version to the services it needs.",
+              "description": "Supply settings for deployed environments"
+            },
+            {
+              "id": "updates/secrets",
+              "title": "Configure secrets",
+              "objective": "Protected deployment settings give your app credentials without putting them in code.",
+              "description": "Protect credentials outside application code"
+            },
+            {
+              "id": "updates/rollback",
+              "title": "Going back a version",
+              "objective": "A rollback restores an earlier version, while accounting for any data changes.",
+              "description": "Restore a previous working release"
+            }
+          ]
+        },
+        {
+          "id": "health",
+          "title": "Keep your app healthy",
+          "objective": "Logs and checks that help you notice and fix problems.",
+          "guidance": "Use a few useful signals before adding a large monitoring stack. Check the app from a user's point of view.",
+          "practice": "Stop a local app on purpose, detect the problem and use its logs to explain what happened.",
+          "topics": [
+            {
+              "id": "health/logs",
+              "title": "Read an app error",
+              "objective": "An error in your app log helps you locate and explain a failed operation.",
+              "description": "Find clues when operations fail"
+            },
+            {
+              "id": "health/checks",
+              "title": "Add a health endpoint",
+              "objective": "A small endpoint lets a deployment or monitor check whether your app responds.",
+              "description": "Expose a simple readiness check"
+            },
+            {
+              "id": "health/resources",
+              "title": "Check resource usage",
+              "objective": "Checking your running app shows whether CPU or memory use is becoming a problem.",
+              "description": "Spot CPU and memory pressure"
+            },
+            {
+              "id": "health/alerts",
+              "title": "Add a downtime alert",
+              "objective": "A downtime alert tells you when your deployed app stops responding.",
+              "description": "Get notified when service stops"
+            },
+            {
+              "id": "health/debugging",
+              "title": "Investigate a failed request",
+              "objective": "A failed request can be traced through recent changes, app logs and dependencies.",
+              "description": "Trace problems from user symptoms"
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "title": "Protect your app and data",
+          "objective": "Permissions, updates and backups that protect your app.",
+          "guidance": "Use fake records and disposable resources. A backup is useful only if you can restore it.",
+          "practice": "Back up sample data, restore it elsewhere and make a short maintenance checklist.",
+          "topics": [
+            {
+              "id": "care/access",
+              "title": "Restrict app access",
+              "objective": "Narrow access rules limit who can change your deployment or read its data.",
+              "description": "Limit who can use features"
+            },
+            {
+              "id": "care/updates",
+              "title": "Keeping software updated",
+              "objective": "Software updates fix bugs and known security problems.",
+              "description": "Apply fixes to reduce vulnerabilities"
+            },
+            {
+              "id": "care/backups",
+              "title": "Backing up your data",
+              "objective": "A backup keeps a separate copy of data for recovery.",
+              "description": "Preserve recoverable copies of data"
+            },
+            {
+              "id": "care/restores",
+              "title": "Restoring a backup",
+              "objective": "A restore checks that saved data can bring an app back to a usable state.",
+              "description": "Verify saved data can return"
+            },
+            {
+              "id": "care/cost",
+              "title": "Watching your costs",
+              "objective": "Budgets and usage checks help you spot spending and unused resources.",
+              "description": "Avoid unexpected infrastructure spending increases"
+            }
+          ]
+        },
+        {
+          "id": "project",
+          "title": "Finish your project",
+          "objective": "A working app with clear setup and recovery notes.",
+          "guidance": "A small working project is enough. Kubernetes, Terraform and other advanced tools can wait until you need them.",
+          "practice": "Ask another learner to run your app, release a change and follow your recovery notes.",
+          "topics": [
+            {
+              "id": "project/release",
+              "title": "Release your finished app",
+              "objective": "A release brings your checked code and deployment steps together.",
+              "description": "Ship a complete usable project"
+            },
+            {
+              "id": "project/recovery",
+              "title": "Practice fixing a failure",
+              "objective": "A failure drill checks that your recovery notes work in a safe test setup.",
+              "description": "Rehearse recovery before real incidents"
+            },
+            {
+              "id": "project/guide",
+              "title": "Write a setup guide",
+              "objective": "A setup guide explains how to run, update and recover your app.",
+              "description": "Make setup repeatable for others"
+            },
+            {
+              "id": "project/demo",
+              "title": "Share your project",
+              "objective": "A project demo shows how a change reaches users and stays working.",
+              "description": "Present what you have built"
+            },
+            {
+              "id": "project/next",
+              "title": "Choose what to learn next",
+              "objective": "The next useful skill depends on the needs of your app.",
+              "description": "Plan your next learning goal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "progressId": "devops-knowledge",
+      "version": 1,
+      "kind": "knowledge",
+      "title": "DevOps",
+      "description": "Explore the languages, systems, tools and ideas behind building and operating software.",
+      "sections": [
+        {
+          "id": "languages",
+          "title": "Programming languages",
+          "objective": "Languages for scripts, services and tools.",
+          "guidance": "You do not need every language. Compare their strengths and choose one to understand first.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "languages/python",
+              "title": "Python",
+              "objective": "Explain Python's scripting model, packages and role in operational automation.",
+              "description": "Automate tasks and analyze data"
+            },
+            {
+              "id": "languages/go",
+              "title": "Go",
+              "objective": "Explain compiled binaries, goroutines and why Go is common in infrastructure tools.",
+              "description": "Build efficient networked infrastructure tools"
+            },
+            {
+              "id": "languages/javascript",
+              "title": "JavaScript",
+              "objective": "Explain JavaScript runtimes, asynchronous execution and Node.js services.",
+              "description": "Build interactive websites and services"
+            },
+            {
+              "id": "languages/ruby",
+              "title": "Ruby",
+              "objective": "Explain Ruby's scripting style, gems and its use in existing automation systems.",
+              "description": "Write expressive scripts and automation"
+            },
+            {
+              "id": "languages/rust",
+              "title": "Rust",
+              "objective": "Explain memory safety, ownership and the trade-offs of using Rust for systems tools.",
+              "description": "Build fast memory-safe systems software"
+            },
+            {
+              "id": "languages/java",
+              "title": "Java",
+              "objective": "Explain the JVM, managed memory and the operational needs of Java services.",
+              "description": "Run portable enterprise backend services"
+            }
+          ]
+        },
+        {
+          "id": "systems",
+          "title": "Operating systems",
+          "objective": "Run programs and manage memory, files and permissions.",
+          "guidance": "Learn Linux concepts first if you are new to servers; compare Windows when relevant.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "systems/linux",
+              "title": "Linux",
+              "objective": "Explain the kernel, distributions and the basic structure of a Linux server.",
+              "description": "Operate servers and cloud infrastructure"
+            },
+            {
+              "id": "systems/windows",
+              "title": "Windows",
+              "objective": "Explain Windows services, administration and differences from Linux environments.",
+              "description": "Administer Microsoft systems and services"
+            },
+            {
+              "id": "systems/processes",
+              "title": "Processes",
+              "objective": "Explain process lifecycles, signals, exit codes and parent-child relationships.",
+              "description": "Understand how running programs behave"
+            },
+            {
+              "id": "systems/permissions",
+              "title": "Permissions",
+              "objective": "Explain users, groups and access checks for files and programs.",
+              "description": "Control who can access resources"
+            },
+            {
+              "id": "systems/filesystems",
+              "title": "Filesystems",
+              "objective": "Explain filesystems, mount points, disk space and persistent storage.",
+              "description": "Organize and persist application data"
+            },
+            {
+              "id": "systems/systemd",
+              "title": "Systemd",
+              "objective": "Explain service units, dependencies, supervision and the system journal.",
+              "description": "Manage services and startup behavior"
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "title": "Terminal and scripting",
+          "objective": "Commands and scripts for everyday server tasks.",
+          "guidance": "Bash and PowerShell are different shells. Learn commands in the context of the operating system you use.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "terminal/bash",
+              "title": "Bash",
+              "objective": "Explain shell variables, quoting, conditionals and script exit behavior.",
+              "description": "Automate tasks in Unix shells"
+            },
+            {
+              "id": "terminal/powershell",
+              "title": "PowerShell",
+              "objective": "Explain object pipelines, cmdlets and PowerShell's administration model.",
+              "description": "Automate Windows administration with objects"
+            },
+            {
+              "id": "terminal/pipes",
+              "title": "Pipes",
+              "objective": "Explain how a shell connects the output of one command to another.",
+              "description": "Connect commands into useful workflows"
+            },
+            {
+              "id": "terminal/redirection",
+              "title": "Redirection",
+              "objective": "Explain standard input, standard output, standard error and file redirection.",
+              "description": "Send command output where needed"
+            },
+            {
+              "id": "terminal/text",
+              "title": "Text processing",
+              "objective": "Explain searching, filtering and transforming command output with common text tools.",
+              "description": "Search and transform text efficiently"
+            },
+            {
+              "id": "terminal/cron",
+              "title": "Cron",
+              "objective": "Explain scheduled tasks, timing expressions and the limits of cron-based automation.",
+              "description": "Schedule recurring tasks to run"
+            },
+            {
+              "id": "terminal/ssh",
+              "title": "SSH",
+              "objective": "Explain encrypted remote access, host verification and public-key authentication.",
+              "description": "Connect securely to remote machines"
+            }
+          ]
+        },
+        {
+          "id": "version-control",
+          "title": "Version control",
+          "objective": "Track code changes and work with a team.",
+          "guidance": "Git is the version-control system; hosting services add collaboration and access controls.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "version-control/git",
+              "title": "Git",
+              "objective": "Explain commits, repositories and the relationship between local and remote history.",
+              "description": "Track and recover code changes"
+            },
+            {
+              "id": "version-control/branches",
+              "title": "Branches",
+              "objective": "Explain how branches represent parallel lines of work.",
+              "description": "Develop changes independently of others"
+            },
+            {
+              "id": "version-control/merging",
+              "title": "Merging",
+              "objective": "Explain combining histories and why merge conflicts happen.",
+              "description": "Combine separate lines of work"
+            },
+            {
+              "id": "version-control/rebasing",
+              "title": "Rebasing",
+              "objective": "Explain replaying commits and the risks of rewriting shared history.",
+              "description": "Reorganize commits into clearer history"
+            },
+            {
+              "id": "version-control/reviews",
+              "title": "Pull requests",
+              "objective": "Explain review requests, required checks and how changes become approved.",
+              "description": "Review changes before merging code"
+            },
+            {
+              "id": "version-control/github",
+              "title": "GitHub",
+              "objective": "Explain hosted repositories, access rules and GitHub's collaboration features.",
+              "description": "Collaborate on hosted software projects"
+            },
+            {
+              "id": "version-control/gitlab",
+              "title": "GitLab",
+              "objective": "Explain GitLab's repository, review and integrated delivery features.",
+              "description": "Manage code and delivery together"
+            }
+          ]
+        },
+        {
+          "id": "networking",
+          "title": "Networking",
+          "objective": "How computers find each other and exchange data.",
+          "guidance": "Distinguish naming, transport and application protocols before learning troubleshooting commands.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "networking/tcp-ip",
+              "title": "TCP/IP",
+              "objective": "Explain addresses, packets, connections and the purpose of network layers.",
+              "description": "Understand how networks exchange data"
+            },
+            {
+              "id": "networking/dns",
+              "title": "DNS",
+              "objective": "Explain name resolution, record types, caching and time-to-live values.",
+              "description": "Translate domain names into addresses"
+            },
+            {
+              "id": "networking/http",
+              "title": "HTTP",
+              "objective": "Explain requests, responses, methods, headers and status codes.",
+              "description": "Understand web requests and responses"
+            },
+            {
+              "id": "networking/https",
+              "title": "HTTPS",
+              "objective": "Explain how HTTP uses TLS and what encrypted transport does and does not protect.",
+              "description": "Protect web traffic with encryption"
+            },
+            {
+              "id": "networking/ports",
+              "title": "Ports",
+              "objective": "Explain how ports identify services and what it means for a process to listen.",
+              "description": "Identify services on a machine"
+            },
+            {
+              "id": "networking/routing",
+              "title": "Routing",
+              "objective": "Explain how traffic reaches another network through routes and gateways.",
+              "description": "Direct traffic between different networks"
+            },
+            {
+              "id": "networking/firewalls",
+              "title": "Firewalls",
+              "objective": "Explain rules that permit or reject traffic and the idea of network boundaries.",
+              "description": "Control traffic across network boundaries"
+            },
+            {
+              "id": "networking/proxies",
+              "title": "Proxies",
+              "objective": "Compare forward and reverse proxies and their roles in a request path.",
+              "description": "Forward requests between network participants"
+            }
+          ]
+        },
+        {
+          "id": "web",
+          "title": "Web infrastructure",
+          "objective": "Serve websites, route requests and cache content.",
+          "guidance": "Servers, caches and traffic distribution solve different problems; they are not all required for every app.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "web/nginx",
+              "title": "Nginx",
+              "objective": "Explain Nginx's web-serving and reverse-proxy roles and its configuration model.",
+              "description": "Serve websites and proxy requests"
+            },
+            {
+              "id": "web/apache",
+              "title": "Apache",
+              "objective": "Explain Apache HTTP Server's modules, request handling and hosting model.",
+              "description": "Configure modular website hosting infrastructure"
+            },
+            {
+              "id": "web/caddy",
+              "title": "Caddy",
+              "objective": "Explain Caddy's server configuration and automatic certificate management.",
+              "description": "Serve websites with automatic HTTPS"
+            },
+            {
+              "id": "web/balancing",
+              "title": "Load balancing",
+              "objective": "Explain traffic distribution, health checks and session-related trade-offs.",
+              "description": "Distribute requests across healthy servers"
+            },
+            {
+              "id": "web/caching",
+              "title": "Caching",
+              "objective": "Explain cache hits, expiration, invalidation and stale responses.",
+              "description": "Reuse results to reduce work"
+            },
+            {
+              "id": "web/cdns",
+              "title": "CDNs",
+              "objective": "Explain edge delivery, origin servers and geographically distributed caching.",
+              "description": "Deliver content closer to users"
+            }
+          ]
+        },
+        {
+          "id": "containers",
+          "title": "Containers",
+          "objective": "Package apps with the files they need to run.",
+          "guidance": "Separate an image from a running container and distinguish container isolation from a virtual machine.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "containers/docker",
+              "title": "Docker",
+              "objective": "Explain Docker's image-building and container-management model.",
+              "description": "Package and run isolated applications"
+            },
+            {
+              "id": "containers/images",
+              "title": "Images",
+              "objective": "Explain image layers, tags, immutable digests and base images.",
+              "description": "Distribute repeatable application runtime packages"
+            },
+            {
+              "id": "containers/volumes",
+              "title": "Volumes",
+              "objective": "Explain storage that survives a container and how it differs from image contents.",
+              "description": "Keep data beyond container lifetimes"
+            },
+            {
+              "id": "containers/networking",
+              "title": "Container networking",
+              "objective": "Explain how containers communicate internally and expose services externally.",
+              "description": "Connect containers to other services"
+            },
+            {
+              "id": "containers/compose",
+              "title": "Compose",
+              "objective": "Explain the configuration model for related containers in a local application.",
+              "description": "Run related containers together locally"
+            },
+            {
+              "id": "containers/registries",
+              "title": "Registries",
+              "objective": "Explain image distribution, access control and retention in container registries.",
+              "description": "Store and distribute container images"
+            }
+          ]
+        },
+        {
+          "id": "orchestration",
+          "title": "Container orchestration",
+          "objective": "Schedule containers and keep them running.",
+          "guidance": "Learn the concepts without assuming that every service needs a cluster.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "orchestration/kubernetes",
+              "title": "Kubernetes",
+              "objective": "Explain the control plane, nodes and reconciliation model of Kubernetes.",
+              "description": "Coordinate containers across multiple machines"
+            },
+            {
+              "id": "orchestration/pods",
+              "title": "Pods",
+              "objective": "Explain the smallest scheduling unit and shared resources inside a pod.",
+              "description": "Group containers sharing runtime resources"
+            },
+            {
+              "id": "orchestration/deployments",
+              "title": "Deployments",
+              "objective": "Explain desired replica counts, rolling updates and workload replacement.",
+              "description": "Roll out and maintain workloads"
+            },
+            {
+              "id": "orchestration/services",
+              "title": "Services",
+              "objective": "Explain stable discovery and traffic access for changing sets of pods.",
+              "description": "Give workloads stable network addresses"
+            },
+            {
+              "id": "orchestration/ingress",
+              "title": "Ingress",
+              "objective": "Explain routing external web traffic into cluster services and the controller's role.",
+              "description": "Route external requests into clusters"
+            },
+            {
+              "id": "orchestration/helm",
+              "title": "Helm",
+              "objective": "Explain charts, values and release management for Kubernetes packages.",
+              "description": "Package reusable Kubernetes application configurations"
+            },
+            {
+              "id": "orchestration/operators",
+              "title": "Operators",
+              "objective": "Explain extending reconciliation to manage application-specific lifecycles.",
+              "description": "Automate application-specific Kubernetes operational tasks"
+            }
+          ]
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud computing",
+          "objective": "Servers, storage and services you rent on demand.",
+          "guidance": "Providers are alternatives. Compare shared concepts before committing to one platform.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "cloud/aws",
+              "title": "AWS",
+              "objective": "Explain AWS's major service categories and shared-responsibility model.",
+              "description": "Build on Amazon cloud services"
+            },
+            {
+              "id": "cloud/azure",
+              "title": "Azure",
+              "objective": "Explain Azure's resource organization, service categories and access model.",
+              "description": "Build on Microsoft cloud services"
+            },
+            {
+              "id": "cloud/google",
+              "title": "Google Cloud",
+              "objective": "Explain Google Cloud projects, service categories and resource organization.",
+              "description": "Build on Google cloud services"
+            },
+            {
+              "id": "cloud/regions",
+              "title": "Regions",
+              "objective": "Explain regions, availability zones and their reliability and latency trade-offs.",
+              "description": "Choose where cloud workloads run"
+            },
+            {
+              "id": "cloud/vms",
+              "title": "Virtual machines",
+              "objective": "Explain virtualized compute, images, disks and host-management responsibilities.",
+              "description": "Run isolated full operating systems"
+            },
+            {
+              "id": "cloud/serverless",
+              "title": "Serverless",
+              "objective": "Explain event-driven execution, managed capacity and execution-limit trade-offs.",
+              "description": "Execute code without managing servers"
+            },
+            {
+              "id": "cloud/iam",
+              "title": "IAM",
+              "objective": "Explain cloud identities, roles, policies and permission evaluation.",
+              "description": "Control cloud identities and permissions"
+            }
+          ]
+        },
+        {
+          "id": "infrastructure",
+          "title": "Infrastructure as code",
+          "objective": "Describe and manage infrastructure with code.",
+          "guidance": "Tools differ in language and execution model. State and safe change review matter across tools.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "infrastructure/terraform",
+              "title": "Terraform",
+              "objective": "Explain providers, configuration, plans and the Terraform resource lifecycle.",
+              "description": "Provision infrastructure through declarative configuration"
+            },
+            {
+              "id": "infrastructure/opentofu",
+              "title": "OpenTofu",
+              "objective": "Explain OpenTofu's infrastructure model and its relationship to Terraform tooling.",
+              "description": "Manage infrastructure with open tooling"
+            },
+            {
+              "id": "infrastructure/pulumi",
+              "title": "Pulumi",
+              "objective": "Explain defining infrastructure with general-purpose languages and a stateful engine.",
+              "description": "Define infrastructure using programming languages"
+            },
+            {
+              "id": "infrastructure/state",
+              "title": "State",
+              "objective": "Explain why infrastructure tools track resource identity and need update coordination.",
+              "description": "Track infrastructure resources under management"
+            },
+            {
+              "id": "infrastructure/drift",
+              "title": "Drift",
+              "objective": "Explain differences between declared configuration and actual infrastructure.",
+              "description": "Understand unexpected infrastructure configuration changes"
+            },
+            {
+              "id": "infrastructure/modules",
+              "title": "Modules",
+              "objective": "Explain reusable infrastructure units, inputs, outputs and version boundaries.",
+              "description": "Reuse infrastructure configurations across projects"
+            }
+          ]
+        },
+        {
+          "id": "configuration",
+          "title": "Configuration management",
+          "objective": "Keep settings consistent across servers.",
+          "guidance": "Provisioning resources and configuring them overlap, but they are not the same responsibility.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "configuration/ansible",
+              "title": "Ansible",
+              "objective": "Explain Ansible's task execution, modules and connection model.",
+              "description": "Automate configuration across many machines"
+            },
+            {
+              "id": "configuration/inventory",
+              "title": "Inventory",
+              "objective": "Explain grouping target systems and assigning configuration variables.",
+              "description": "Organize machines for configuration tasks"
+            },
+            {
+              "id": "configuration/playbooks",
+              "title": "Playbooks",
+              "objective": "Explain ordered configuration tasks, handlers and execution conditions.",
+              "description": "Describe repeatable server configuration steps"
+            },
+            {
+              "id": "configuration/idempotency",
+              "title": "Idempotency",
+              "objective": "Explain why repeating a configuration action should converge rather than duplicate changes.",
+              "description": "Repeat operations without duplicate effects"
+            },
+            {
+              "id": "configuration/templates",
+              "title": "Templates",
+              "objective": "Explain generating configuration from shared structure and environment-specific values.",
+              "description": "Generate configuration from reusable patterns"
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "title": "CI/CD",
+          "objective": "Check, build and release code automatically.",
+          "guidance": "Learn the delivery concepts first; pipeline products are ways to implement them.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "delivery/integration",
+              "title": "Continuous integration",
+              "objective": "Explain checking frequent changes together to find integration problems early.",
+              "description": "Check code changes automatically together"
+            },
+            {
+              "id": "delivery/delivery",
+              "title": "Continuous delivery",
+              "objective": "Distinguish keeping changes releasable from automatically deploying every change.",
+              "description": "Keep checked changes release ready"
+            },
+            {
+              "id": "delivery/actions",
+              "title": "GitHub Actions",
+              "objective": "Explain workflow triggers, jobs, runners and reusable automation.",
+              "description": "Automate repository checks and releases"
+            },
+            {
+              "id": "delivery/jenkins",
+              "title": "Jenkins",
+              "objective": "Explain controller-agent architecture and pipeline execution in Jenkins.",
+              "description": "Build configurable software delivery pipelines"
+            },
+            {
+              "id": "delivery/artifacts",
+              "title": "Artifacts",
+              "objective": "Explain versioned build outputs and why deployment should use an identified output.",
+              "description": "Preserve outputs for later deployment"
+            },
+            {
+              "id": "delivery/strategies",
+              "title": "Release strategies",
+              "objective": "Compare rolling, blue-green and canary releases by risk and traffic control.",
+              "description": "Choose how updates reach users"
+            }
+          ]
+        },
+        {
+          "id": "gitops",
+          "title": "GitOps",
+          "objective": "Keep running systems in sync with Git.",
+          "guidance": "A Git repository alone is not GitOps; understand the controller and its access boundaries.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "gitops/argo",
+              "title": "Argo CD",
+              "objective": "Explain Argo CD's application model, synchronization and cluster-delivery role.",
+              "description": "Synchronize Kubernetes deployments from Git"
+            },
+            {
+              "id": "gitops/flux",
+              "title": "Flux",
+              "objective": "Explain Flux's controllers and how they reconcile declared resources.",
+              "description": "Continuously reconcile Git-defined cluster configuration"
+            },
+            {
+              "id": "gitops/reconciliation",
+              "title": "Reconciliation",
+              "objective": "Explain repeatedly comparing intended and actual state and acting on differences.",
+              "description": "Bring actual systems toward intent"
+            },
+            {
+              "id": "gitops/desired",
+              "title": "Desired state",
+              "objective": "Explain the declared target a controller attempts to maintain.",
+              "description": "Describe how systems should run"
+            },
+            {
+              "id": "gitops/drift",
+              "title": "Drift detection",
+              "objective": "Explain detecting out-of-band changes and choosing whether to report or correct them.",
+              "description": "Detect differences from intended configuration"
+            }
+          ]
+        },
+        {
+          "id": "observability",
+          "title": "Observability",
+          "objective": "Use metrics, logs and traces to see what is happening.",
+          "guidance": "Metrics, logs and traces answer different questions. Collection does not by itself explain a failure.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "observability/metrics",
+              "title": "Metrics",
+              "objective": "Explain counters, gauges and distributions as measurements over time.",
+              "description": "Measure system behavior over time"
+            },
+            {
+              "id": "observability/logs",
+              "title": "Logs",
+              "objective": "Explain event records, structured fields and the limits of log-based diagnosis.",
+              "description": "Record events for later investigation"
+            },
+            {
+              "id": "observability/traces",
+              "title": "Traces",
+              "objective": "Explain spans, context propagation and following a request between services.",
+              "description": "Follow requests across service boundaries"
+            },
+            {
+              "id": "observability/cardinality",
+              "title": "Cardinality",
+              "objective": "Explain how label combinations affect metric storage and query costs.",
+              "description": "Control monitoring label storage costs"
+            },
+            {
+              "id": "observability/sampling",
+              "title": "Sampling",
+              "objective": "Explain retaining a subset of telemetry and how that changes interpretation.",
+              "description": "Keep representative subsets of telemetry"
+            },
+            {
+              "id": "observability/dashboards",
+              "title": "Dashboards",
+              "objective": "Explain organizing signals around questions rather than displaying every measurement.",
+              "description": "Visualize important operational system signals"
+            },
+            {
+              "id": "observability/otel",
+              "title": "OpenTelemetry",
+              "objective": "Explain instrumentation, collectors and exporting telemetry to different backends.",
+              "description": "Collect telemetry using shared standards"
+            }
+          ]
+        },
+        {
+          "id": "monitoring",
+          "title": "Monitoring tools",
+          "objective": "Tools for collecting signals and spotting problems.",
+          "guidance": "These tools can complement each other; they are not a list of systems everyone must install.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "monitoring/prometheus",
+              "title": "Prometheus",
+              "objective": "Explain metric scraping, time-series storage and the Prometheus query model.",
+              "description": "Collect and query operational metrics"
+            },
+            {
+              "id": "monitoring/grafana",
+              "title": "Grafana",
+              "objective": "Explain querying data sources and presenting operational dashboards and alerts.",
+              "description": "Explore metrics through visual dashboards"
+            },
+            {
+              "id": "monitoring/loki",
+              "title": "Loki",
+              "objective": "Explain label-based log organization and how Loki differs from full-text indexing.",
+              "description": "Collect and search application logs"
+            },
+            {
+              "id": "monitoring/elasticsearch",
+              "title": "Elasticsearch",
+              "objective": "Explain indexed search and its use in log-analysis systems.",
+              "description": "Search and analyze indexed data"
+            },
+            {
+              "id": "monitoring/jaeger",
+              "title": "Jaeger",
+              "objective": "Explain trace collection and visual investigation of distributed requests.",
+              "description": "Investigate distributed request execution paths"
+            },
+            {
+              "id": "monitoring/datadog",
+              "title": "Datadog",
+              "objective": "Explain a hosted observability platform and its collection and cost trade-offs.",
+              "description": "Monitor infrastructure through hosted tooling"
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security",
+          "objective": "Protect apps, credentials and software updates.",
+          "guidance": "Conceptual examples should use fictional identities and credentials, never real secrets.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "security/privilege",
+              "title": "Least privilege",
+              "objective": "Explain granting only necessary permissions to users, jobs and services.",
+              "description": "Grant only necessary access rights"
+            },
+            {
+              "id": "security/secrets",
+              "title": "Secrets",
+              "objective": "Explain credential storage, delivery, rotation and exposure risks.",
+              "description": "Protect credentials outside application code"
+            },
+            {
+              "id": "security/tls",
+              "title": "TLS",
+              "objective": "Explain encrypted connections, peer verification and certificate-based trust.",
+              "description": "Encrypt traffic between connected systems"
+            },
+            {
+              "id": "security/vault",
+              "title": "Vault",
+              "objective": "Explain centrally managed secrets, leases and policy-controlled access.",
+              "description": "Manage secrets and temporary credentials"
+            },
+            {
+              "id": "security/certificates",
+              "title": "Certificates",
+              "objective": "Explain certificate authorities, trust chains, names and expiry.",
+              "description": "Verify identities for encrypted connections"
+            },
+            {
+              "id": "security/supply-chain",
+              "title": "Supply chain",
+              "objective": "Explain dependency, build and artifact risks across a software delivery chain.",
+              "description": "Protect software dependencies and builds"
+            },
+            {
+              "id": "security/scanning",
+              "title": "Image scanning",
+              "objective": "Explain known-vulnerability detection and why scan results need context.",
+              "description": "Find vulnerabilities in container images"
+            },
+            {
+              "id": "security/audit",
+              "title": "Audit logs",
+              "objective": "Explain records of security-relevant actions and sensitive-data handling limits.",
+              "description": "Record security-relevant actions for review"
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Data and storage",
+          "objective": "Store data, make backups and recover lost records.",
+          "guidance": "Different storage tools provide different guarantees. A replica is not a substitute for an independent backup.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "data/postgresql",
+              "title": "PostgreSQL",
+              "objective": "Explain relational storage, transactions and operational concerns of PostgreSQL.",
+              "description": "Store structured data with transactions"
+            },
+            {
+              "id": "data/redis",
+              "title": "Redis",
+              "objective": "Explain in-memory data structures, caching and configurable persistence trade-offs.",
+              "description": "Cache data for fast access"
+            },
+            {
+              "id": "data/replication",
+              "title": "Replication",
+              "objective": "Explain copying changes between nodes, lag and failover limitations.",
+              "description": "Maintain copies of stored data"
+            },
+            {
+              "id": "data/backups",
+              "title": "Backups",
+              "objective": "Explain independent recovery copies, retention and acceptable data loss.",
+              "description": "Preserve recoverable copies of data"
+            },
+            {
+              "id": "data/restores",
+              "title": "Restores",
+              "objective": "Explain recovery targets, restore verification and the limits of a successful backup report.",
+              "description": "Recover data from saved copies"
+            },
+            {
+              "id": "data/migrations",
+              "title": "Migrations",
+              "objective": "Explain database changes and compatibility between old and new application versions.",
+              "description": "Evolve schemas without losing data"
+            }
+          ]
+        },
+        {
+          "id": "distributed",
+          "title": "Distributed systems",
+          "objective": "How services share work and handle network failures.",
+          "guidance": "Use simple request and queue examples before considering a large distributed architecture.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "distributed/queues",
+              "title": "Queues",
+              "objective": "Explain asynchronous work delivery, acknowledgments and duplicate messages.",
+              "description": "Decouple work using buffered messages"
+            },
+            {
+              "id": "distributed/timeouts",
+              "title": "Timeouts",
+              "objective": "Explain bounding waits and the relationship between request and dependency deadlines.",
+              "description": "Bound waiting on slow dependencies"
+            },
+            {
+              "id": "distributed/retries",
+              "title": "Retries",
+              "objective": "Explain transient failures, backoff and how retries can amplify overload.",
+              "description": "Recover from temporary operation failures"
+            },
+            {
+              "id": "distributed/breakers",
+              "title": "Circuit breakers",
+              "objective": "Explain temporarily stopping failing dependency calls and how recovery is tested.",
+              "description": "Stop repeatedly calling failing dependencies"
+            },
+            {
+              "id": "distributed/consistency",
+              "title": "Consistency",
+              "objective": "Explain when separate readers may observe different versions of shared data.",
+              "description": "Understand guarantees across distributed data"
+            },
+            {
+              "id": "distributed/idempotency",
+              "title": "Idempotency",
+              "objective": "Explain why repeating a request should not repeat its business side effects.",
+              "description": "Repeat operations without duplicate effects"
+            }
+          ]
+        },
+        {
+          "id": "reliability",
+          "title": "Reliability",
+          "objective": "Keep services available and recover when things fail.",
+          "guidance": "Start with user-visible behavior. More replicas or tools do not automatically make a service reliable.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "reliability/slis",
+              "title": "SLIs",
+              "objective": "Explain a measured service outcome and its population of requests or events.",
+              "description": "Measure reliability experienced by users"
+            },
+            {
+              "id": "reliability/slos",
+              "title": "SLOs",
+              "objective": "Explain a reliability target over a stated time window.",
+              "description": "Set measurable service reliability targets"
+            },
+            {
+              "id": "reliability/budgets",
+              "title": "Error budgets",
+              "objective": "Explain the allowed shortfall against an objective and how it guides decisions.",
+              "description": "Balance reliability with release speed"
+            },
+            {
+              "id": "reliability/health",
+              "title": "Health checks",
+              "objective": "Distinguish readiness, liveness and startup signals.",
+              "description": "Check whether services can respond"
+            },
+            {
+              "id": "reliability/scaling",
+              "title": "Autoscaling",
+              "objective": "Explain capacity adjustment, scaling signals and the limits of reactive scaling.",
+              "description": "Adjust resources to changing demand"
+            },
+            {
+              "id": "reliability/failover",
+              "title": "Failover",
+              "objective": "Explain moving work to healthy capacity and the risks of an untested switch.",
+              "description": "Switch traffic when systems fail"
+            },
+            {
+              "id": "reliability/recovery",
+              "title": "Disaster recovery",
+              "objective": "Explain recovery-time and data-loss targets and the need to verify recovery plans.",
+              "description": "Recover service after major failures"
+            }
+          ]
+        },
+        {
+          "id": "operations",
+          "title": "Service operations",
+          "objective": "Respond to incidents, plan capacity and manage costs.",
+          "guidance": "Learn the terms and responsibilities; this knowledge map does not require running a production service.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "operations/incidents",
+              "title": "Incident response",
+              "objective": "Explain triage, mitigation, coordination and restoring useful service.",
+              "description": "Coordinate recovery during service outages"
+            },
+            {
+              "id": "operations/runbooks",
+              "title": "Runbooks",
+              "objective": "Explain actionable response guides with prerequisites, checks and escalation paths.",
+              "description": "Document repeatable operational response steps"
+            },
+            {
+              "id": "operations/on-call",
+              "title": "On-call",
+              "objective": "Explain response ownership, escalation and sustainable alerting expectations.",
+              "description": "Respond to urgent production problems"
+            },
+            {
+              "id": "operations/postmortems",
+              "title": "Postmortems",
+              "objective": "Explain blameless incident learning based on timelines and contributing conditions.",
+              "description": "Learn from incidents without blame"
+            },
+            {
+              "id": "operations/capacity",
+              "title": "Capacity planning",
+              "objective": "Explain estimating demand, headroom and resource bottlenecks.",
+              "description": "Plan resources for future demand"
+            },
+            {
+              "id": "operations/costs",
+              "title": "Cost management",
+              "objective": "Explain resource ownership, budgets, utilization and the limits of spending alerts.",
+              "description": "Understand and control infrastructure spending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "progressId": "system-design",
+      "version": 1,
+      "kind": "knowledge",
+      "title": "System Design",
+      "description": "Learn how software components fit together, handle growth and stay reliable when things go wrong.",
+      "sections": [
+        {
+          "id": "requirements",
+          "title": "Requirements and estimates",
+          "objective": "Start with users, limits and rough numbers.",
+          "guidance": "State assumptions before choosing components. Estimates guide a design; they are not precise forecasts.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "requirements/requirements",
+              "title": "Requirements",
+              "objective": "Separate user-facing features from quality goals and identify the main user journeys.",
+              "description": "Define what users actually need"
+            },
+            {
+              "id": "requirements/constraints",
+              "title": "Constraints",
+              "objective": "Explain how team size, deadlines, regulations and existing systems limit design choices.",
+              "description": "Identify limits shaping design decisions"
+            },
+            {
+              "id": "requirements/traffic",
+              "title": "Traffic estimates",
+              "objective": "Estimate average and peak request rates from user activity and explain the assumptions.",
+              "description": "Estimate demand before choosing infrastructure"
+            },
+            {
+              "id": "requirements/latency",
+              "title": "Latency budgets",
+              "objective": "Allocate a response-time target across network hops, service work and dependencies.",
+              "description": "Divide response time across components"
+            },
+            {
+              "id": "requirements/storage",
+              "title": "Storage estimates",
+              "objective": "Estimate data size, growth and transfer needs while accounting for copies and retention.",
+              "description": "Plan data growth and capacity"
+            },
+            {
+              "id": "requirements/objectives",
+              "title": "Service objectives",
+              "objective": "Connect measurable availability and latency targets to important user actions.",
+              "description": "Set measurable service quality targets"
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Architecture styles",
+          "objective": "Choose boundaries that make a system easier to change.",
+          "guidance": "A small system may work best as one application. Compare styles by real needs rather than fashion.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "architecture/monoliths",
+              "title": "Monoliths",
+              "objective": "Explain the benefits and limits of deploying an application as one unit.",
+              "description": "Deploy an application as one"
+            },
+            {
+              "id": "architecture/modules",
+              "title": "Modules",
+              "objective": "Explain how internal modules can separate responsibilities without creating network services.",
+              "description": "Separate responsibilities inside one application"
+            },
+            {
+              "id": "architecture/microservices",
+              "title": "Microservices",
+              "objective": "Compare independent services with the communication, data and coordination costs they introduce.",
+              "description": "Split systems into independent services"
+            },
+            {
+              "id": "architecture/events",
+              "title": "Event-driven",
+              "objective": "Explain architectures where components react to events and how that changes coupling and visibility.",
+              "description": "React to changes through events"
+            },
+            {
+              "id": "architecture/layers",
+              "title": "Layers",
+              "objective": "Explain separating presentation, business rules and data access while avoiding unnecessary indirection.",
+              "description": "Separate interface logic and storage"
+            },
+            {
+              "id": "architecture/boundaries",
+              "title": "Boundaries",
+              "objective": "Choose service or module boundaries using ownership, data relationships and change patterns.",
+              "description": "Choose clear ownership between components"
+            }
+          ]
+        },
+        {
+          "id": "runtime",
+          "title": "Runtime choices",
+          "objective": "Match the execution model to the work your app does.",
+          "guidance": "Language choice is about workload, ecosystem and maintainability, not a universal speed ranking.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "runtime/languages",
+              "title": "Language choice",
+              "objective": "Compare language and runtime choices using workload, libraries, deployment needs and team experience.",
+              "description": "Match runtime strengths to workloads"
+            },
+            {
+              "id": "runtime/concurrency",
+              "title": "Concurrency",
+              "objective": "Distinguish concurrent work from parallel execution and explain shared-state risks.",
+              "description": "Handle multiple tasks in progress"
+            },
+            {
+              "id": "runtime/threads",
+              "title": "Threads",
+              "objective": "Explain thread pools, blocking work and the resource cost of serving many requests.",
+              "description": "Execute work through operating-system scheduling"
+            },
+            {
+              "id": "runtime/async",
+              "title": "Async I/O",
+              "objective": "Explain handling many waiting connections without dedicating a thread to each one.",
+              "description": "Serve connections without blocking threads"
+            },
+            {
+              "id": "runtime/web",
+              "title": "Web servers",
+              "objective": "Explain static delivery, connection handling and reverse proxying at a web-server layer.",
+              "description": "Deliver content and route requests"
+            },
+            {
+              "id": "runtime/application",
+              "title": "App servers",
+              "objective": "Explain application workers, request execution and how they differ from a front-facing web server.",
+              "description": "Execute application logic for requests"
+            }
+          ]
+        },
+        {
+          "id": "interfaces",
+          "title": "APIs and clients",
+          "objective": "Define how clients ask for work and receive results.",
+          "guidance": "Choose an interface from interaction needs and compatibility constraints, not just payload size.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "interfaces/http",
+              "title": "HTTP",
+              "objective": "Explain request semantics, status codes and headers as a contract between clients and services.",
+              "description": "Define web request response contracts"
+            },
+            {
+              "id": "interfaces/rest",
+              "title": "REST",
+              "objective": "Explain resource-oriented APIs, method semantics and the limits of treating every HTTP API as REST.",
+              "description": "Design APIs around addressable resources"
+            },
+            {
+              "id": "interfaces/rpc",
+              "title": "RPC",
+              "objective": "Compare remote procedure calls with resource-based APIs, including coupling and schema evolution.",
+              "description": "Call functions across service boundaries"
+            },
+            {
+              "id": "interfaces/websockets",
+              "title": "WebSockets",
+              "objective": "Explain persistent two-way connections and their effects on routing, state and reconnection.",
+              "description": "Exchange messages over persistent connections"
+            },
+            {
+              "id": "interfaces/pagination",
+              "title": "Pagination",
+              "objective": "Compare offset and cursor pagination under growing datasets and concurrent changes.",
+              "description": "Browse large datasets in chunks"
+            },
+            {
+              "id": "interfaces/versioning",
+              "title": "Versioning",
+              "objective": "Explain compatible API evolution, deprecation and handling clients that upgrade at different times.",
+              "description": "Evolve interfaces without breaking clients"
+            }
+          ]
+        },
+        {
+          "id": "routing",
+          "title": "Request routing",
+          "objective": "Get each request to a suitable, healthy destination.",
+          "guidance": "Follow one request through the network and distinguish the responsibilities of each hop.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "routing/dns",
+              "title": "DNS",
+              "objective": "Explain how naming and cached DNS answers affect traffic changes, outages and failover.",
+              "description": "Resolve service names into addresses"
+            },
+            {
+              "id": "routing/proxies",
+              "title": "Proxies",
+              "objective": "Compare forward and reverse proxies and explain where they sit in a system design.",
+              "description": "Forward traffic between system components"
+            },
+            {
+              "id": "routing/balancers",
+              "title": "Load balancers",
+              "objective": "Compare connection-level and application-level balancing, health signals and session affinity.",
+              "description": "Distribute requests across healthy servers"
+            },
+            {
+              "id": "routing/health",
+              "title": "Health checks",
+              "objective": "Explain routing readiness signals and why an answering process may still be unable to serve useful work.",
+              "description": "Check readiness before routing traffic"
+            },
+            {
+              "id": "routing/policies",
+              "title": "Routing policies",
+              "objective": "Compare round-robin, least-loaded and locality-aware routing with their assumptions.",
+              "description": "Choose destinations for incoming requests"
+            },
+            {
+              "id": "routing/gateways",
+              "title": "API gateways",
+              "objective": "Explain centralized routing and cross-cutting controls without turning a gateway into a bottleneck.",
+              "description": "Centralize API routing and controls"
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "title": "Content delivery",
+          "objective": "Move frequently requested content closer to users.",
+          "guidance": "Identify what can be shared or cached and what must stay private or current at the origin.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "delivery/cdns",
+              "title": "CDNs",
+              "objective": "Explain edge locations, origin fetches and how a CDN changes latency and origin traffic.",
+              "description": "Deliver content closer to users"
+            },
+            {
+              "id": "delivery/edge",
+              "title": "Edge caching",
+              "objective": "Explain edge cache keys, TTLs and the risk of mixing public and personalized responses.",
+              "description": "Reuse responses near their audience"
+            },
+            {
+              "id": "delivery/assets",
+              "title": "Static assets",
+              "objective": "Explain content-addressed assets, long-lived caching and updating browser-visible files safely.",
+              "description": "Deliver versioned browser files efficiently"
+            },
+            {
+              "id": "delivery/compression",
+              "title": "Compression",
+              "objective": "Compare bandwidth savings with CPU work and content-specific compression limits.",
+              "description": "Reduce transferred data through encoding"
+            },
+            {
+              "id": "delivery/invalidation",
+              "title": "Invalidation",
+              "objective": "Compare expiration, versioned names and explicit purges when cached content changes.",
+              "description": "Remove outdated copies from caches"
+            },
+            {
+              "id": "delivery/origin",
+              "title": "Origin protection",
+              "objective": "Explain controlling direct origin access and limiting the impact of cache misses or bypasses.",
+              "description": "Shield backend servers from overload"
+            }
+          ]
+        },
+        {
+          "id": "modeling",
+          "title": "Data modeling",
+          "objective": "Shape data around the questions the system must answer.",
+          "guidance": "Describe important reads and writes before choosing tables, documents or indexes.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "modeling/entities",
+              "title": "Entities",
+              "objective": "Identify the objects a system stores and which component owns each object's lifecycle.",
+              "description": "Identify objects your system stores"
+            },
+            {
+              "id": "modeling/relationships",
+              "title": "Relationships",
+              "objective": "Explain one-to-many and many-to-many relationships and their effects on common queries.",
+              "description": "Model connections between stored objects"
+            },
+            {
+              "id": "modeling/keys",
+              "title": "Keys",
+              "objective": "Compare natural and generated identifiers, uniqueness and the cost of coordinating ID creation.",
+              "description": "Identify records reliably and uniquely"
+            },
+            {
+              "id": "modeling/patterns",
+              "title": "Access patterns",
+              "objective": "Describe frequent reads and writes, their selectivity and how those patterns guide storage design.",
+              "description": "Shape storage around common queries"
+            },
+            {
+              "id": "modeling/normalization",
+              "title": "Normalization",
+              "objective": "Explain reducing duplicated facts and the benefits and query costs of normalized data.",
+              "description": "Store each fact without duplication"
+            },
+            {
+              "id": "modeling/denormalization",
+              "title": "Denormalization",
+              "objective": "Explain duplicating data to simplify reads and the work needed to keep copies useful.",
+              "description": "Duplicate data to simplify reads"
+            },
+            {
+              "id": "modeling/indexes",
+              "title": "Indexes",
+              "objective": "Explain how indexes improve selected queries while adding storage and write-maintenance costs.",
+              "description": "Speed queries with lookup structures"
+            }
+          ]
+        },
+        {
+          "id": "databases",
+          "title": "Database choices",
+          "objective": "Choose storage from access needs and data guarantees.",
+          "guidance": "Database categories overlap. Compare concrete guarantees and query support rather than product labels alone.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "databases/relational",
+              "title": "Relational",
+              "objective": "Explain when relations, joins, constraints and transactions fit a system's data needs.",
+              "description": "Store related data with constraints"
+            },
+            {
+              "id": "databases/documents",
+              "title": "Documents",
+              "objective": "Explain document-shaped records, aggregate boundaries and the costs of changing duplicated data.",
+              "description": "Store records as nested structures"
+            },
+            {
+              "id": "databases/key-value",
+              "title": "Key-value",
+              "objective": "Explain direct key-based access, useful workloads and the limits of arbitrary queries.",
+              "description": "Retrieve values directly by identifier"
+            },
+            {
+              "id": "databases/wide-column",
+              "title": "Wide-column",
+              "objective": "Explain partition-oriented, query-driven storage and the consequences of partition-key choices.",
+              "description": "Organize data around partitioned queries"
+            },
+            {
+              "id": "databases/graph",
+              "title": "Graph",
+              "objective": "Explain relationship traversal and when graph-oriented storage fits better than repeated joins.",
+              "description": "Traverse connections between related records"
+            },
+            {
+              "id": "databases/time-series",
+              "title": "Time series",
+              "objective": "Explain timestamped measurements, retention and aggregation patterns in time-series storage.",
+              "description": "Store and aggregate timestamped measurements"
+            }
+          ]
+        },
+        {
+          "id": "correctness",
+          "title": "Data correctness",
+          "objective": "Decide what readers and writers can safely rely on.",
+          "guidance": "Use small concurrent-read and failure examples. Similar terms can describe different database guarantees.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "correctness/transactions",
+              "title": "Transactions",
+              "objective": "Explain atomic groups of changes and which failures transactions help contain.",
+              "description": "Group changes into atomic operations"
+            },
+            {
+              "id": "correctness/isolation",
+              "title": "Isolation",
+              "objective": "Compare concurrency anomalies and the guarantees of common transaction isolation levels.",
+              "description": "Control interactions between concurrent transactions"
+            },
+            {
+              "id": "correctness/consistency",
+              "title": "Consistency",
+              "objective": "Compare linearizable, causal and eventual observations using a simple replicated-data example.",
+              "description": "Understand when readers see updates"
+            },
+            {
+              "id": "correctness/replication",
+              "title": "Replication",
+              "objective": "Compare leader-based and multi-writer replication, lag and the consequences of conflicting updates.",
+              "description": "Keep data copies across machines"
+            },
+            {
+              "id": "correctness/consensus",
+              "title": "Consensus",
+              "objective": "Explain agreeing on a shared decision despite failures and the role of consensus protocols.",
+              "description": "Coordinate agreement among distributed participants"
+            },
+            {
+              "id": "correctness/quorums",
+              "title": "Quorums",
+              "objective": "Explain overlapping replica sets and why quorum counts alone do not guarantee every strong-consistency property.",
+              "description": "Require enough replicas to agree"
+            }
+          ]
+        },
+        {
+          "id": "partitioning",
+          "title": "Data partitioning",
+          "objective": "Spread data and work without creating hot spots.",
+          "guidance": "Partitioning helps only when the chosen key and workload distribute work as intended.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "partitioning/sharding",
+              "title": "Sharding",
+              "objective": "Explain splitting a logical dataset across independently stored partitions and its query costs.",
+              "description": "Split data across multiple machines"
+            },
+            {
+              "id": "partitioning/keys",
+              "title": "Partition keys",
+              "objective": "Choose a distribution key by write volume, read patterns and related-data placement.",
+              "description": "Choose how records are distributed"
+            },
+            {
+              "id": "partitioning/hotspots",
+              "title": "Hot partitions",
+              "objective": "Explain how popular keys or uneven traffic overload one partition despite spare capacity elsewhere.",
+              "description": "Avoid overloading individual data partitions"
+            },
+            {
+              "id": "partitioning/rebalancing",
+              "title": "Rebalancing",
+              "objective": "Explain moving ownership or data when nodes change without losing requests or updates.",
+              "description": "Redistribute data as workloads change"
+            },
+            {
+              "id": "partitioning/hashing",
+              "title": "Consistent hashing",
+              "objective": "Explain limiting key movement as nodes change and the role of virtual nodes.",
+              "description": "Minimize movement when nodes change"
+            },
+            {
+              "id": "partitioning/queries",
+              "title": "Cross-shard queries",
+              "objective": "Explain fan-out reads, distributed aggregation and the cost of joining data across shards.",
+              "description": "Query data spanning multiple partitions"
+            }
+          ]
+        },
+        {
+          "id": "caching",
+          "title": "Caching",
+          "objective": "Avoid repeated work while keeping data useful and safe.",
+          "guidance": "Name the source of truth, expected freshness and failure behavior before adding a cache.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "caching/placement",
+              "title": "Cache placement",
+              "objective": "Compare browser, edge, service-local and shared caches by latency, scope and coherence.",
+              "description": "Choose where cached data lives"
+            },
+            {
+              "id": "caching/aside",
+              "title": "Cache-aside",
+              "objective": "Explain loading a cache after a miss and the races that occur during updates.",
+              "description": "Load missing data on demand"
+            },
+            {
+              "id": "caching/through",
+              "title": "Write-through",
+              "objective": "Explain updating storage through a cache layer and the resulting latency and failure coupling.",
+              "description": "Update cache alongside persistent storage"
+            },
+            {
+              "id": "caching/behind",
+              "title": "Write-behind",
+              "objective": "Explain delayed durable writes, ordering requirements and data-loss risks.",
+              "description": "Defer writes for faster responses"
+            },
+            {
+              "id": "caching/eviction",
+              "title": "Eviction",
+              "objective": "Compare capacity eviction and time-based expiry and their effects on hit rate.",
+              "description": "Choose which cached entries leave"
+            },
+            {
+              "id": "caching/stampedes",
+              "title": "Cache stampedes",
+              "objective": "Explain bursts of work after misses and approaches such as request coalescing and staggered expiry.",
+              "description": "Prevent simultaneous cache rebuild overload"
+            }
+          ]
+        },
+        {
+          "id": "messaging",
+          "title": "Background work",
+          "objective": "Decouple work that does not need an immediate answer.",
+          "guidance": "Asynchronous work changes the timing of failures; it does not remove the need to handle them.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "messaging/queues",
+              "title": "Queues",
+              "objective": "Explain handing tasks to workers, acknowledgments, retry paths and queue growth.",
+              "description": "Buffer work between independent components"
+            },
+            {
+              "id": "messaging/pubsub",
+              "title": "Pub/sub",
+              "objective": "Explain distributing events to independent subscribers and how subscriptions affect delivery.",
+              "description": "Broadcast messages to interested subscribers"
+            },
+            {
+              "id": "messaging/streams",
+              "title": "Event streams",
+              "objective": "Explain retained event logs, consumer offsets and replay compared with task queues.",
+              "description": "Process continuous sequences of events"
+            },
+            {
+              "id": "messaging/ordering",
+              "title": "Ordering",
+              "objective": "Explain per-key ordering, partition limits and why global ordering can reduce throughput.",
+              "description": "Preserve required event processing sequence"
+            },
+            {
+              "id": "messaging/guarantees",
+              "title": "Delivery guarantees",
+              "objective": "Compare at-most-once and at-least-once delivery and qualify exactly-once claims by their boundary.",
+              "description": "Understand message loss and duplication"
+            },
+            {
+              "id": "messaging/idempotency",
+              "title": "Idempotency",
+              "objective": "Explain preventing duplicate business effects when requests or messages are delivered again.",
+              "description": "Repeat operations without duplicate effects"
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "title": "Files and media",
+          "objective": "Keep large files separate from the records describing them.",
+          "guidance": "Separate file contents, metadata and permission decisions; they often have different storage and delivery needs.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "files/objects",
+              "title": "Object storage",
+              "objective": "Explain storing large objects by key and how this differs from a filesystem or relational table.",
+              "description": "Store files separately from databases"
+            },
+            {
+              "id": "files/metadata",
+              "title": "Metadata",
+              "objective": "Explain tracking file ownership, location, status and permissions without embedding large file bytes.",
+              "description": "Track information about stored files"
+            },
+            {
+              "id": "files/uploads",
+              "title": "Upload flows",
+              "objective": "Compare uploads through an app server with direct-to-storage and resumable uploads.",
+              "description": "Move files safely into storage"
+            },
+            {
+              "id": "files/signed",
+              "title": "Signed URLs",
+              "objective": "Explain time-limited resource access and the limits of sharing a signed link.",
+              "description": "Grant temporary access to files"
+            },
+            {
+              "id": "files/processing",
+              "title": "Media processing",
+              "objective": "Explain background transformations, output variants and recording partial processing failures.",
+              "description": "Transform media for different uses"
+            },
+            {
+              "id": "files/retention",
+              "title": "Retention",
+              "objective": "Explain lifecycle policies, deletion requests and handling abandoned or duplicated objects.",
+              "description": "Decide how long data stays"
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "title": "Search",
+          "objective": "Make content easy to find without losing track of its source.",
+          "guidance": "A search index is usually a derived view. Explain how it catches up with the authoritative data.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "search/indexes",
+              "title": "Search indexes",
+              "objective": "Explain inverted indexes and how search engines retrieve candidate documents.",
+              "description": "Build searchable views of content"
+            },
+            {
+              "id": "search/tokenization",
+              "title": "Tokenization",
+              "objective": "Explain turning content into searchable terms and the effects of language and normalization.",
+              "description": "Split text into searchable terms"
+            },
+            {
+              "id": "search/ranking",
+              "title": "Ranking",
+              "objective": "Explain relevance signals and the distinction between finding matches and ordering results.",
+              "description": "Order results by useful relevance"
+            },
+            {
+              "id": "search/autocomplete",
+              "title": "Autocomplete",
+              "objective": "Compare prefix-based suggestions, popularity signals and per-request latency constraints.",
+              "description": "Suggest matches as users type"
+            },
+            {
+              "id": "search/freshness",
+              "title": "Freshness",
+              "objective": "Explain the delay between a source change and its appearance or removal in search results.",
+              "description": "Keep search results sufficiently current"
+            },
+            {
+              "id": "search/reindexing",
+              "title": "Reindexing",
+              "objective": "Explain rebuilding a derived index and switching readers without serving a partial replacement.",
+              "description": "Rebuild search data without disruption"
+            }
+          ]
+        },
+        {
+          "id": "scaling",
+          "title": "Scaling and performance",
+          "objective": "Find the bottleneck before adding more capacity.",
+          "guidance": "Distinguish latency, throughput and saturation. Scaling one component may move the bottleneck elsewhere.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "scaling/vertical",
+              "title": "Vertical scaling",
+              "objective": "Explain increasing one machine's resources and the practical limits of that approach.",
+              "description": "Give existing machines more resources"
+            },
+            {
+              "id": "scaling/horizontal",
+              "title": "Horizontal scaling",
+              "objective": "Explain adding instances and the coordination, routing and shared-data work it introduces.",
+              "description": "Add machines to share workloads"
+            },
+            {
+              "id": "scaling/statelessness",
+              "title": "Statelessness",
+              "objective": "Explain keeping request handlers replaceable while managing required session or workflow state elsewhere.",
+              "description": "Avoid tying requests to machines"
+            },
+            {
+              "id": "scaling/bottlenecks",
+              "title": "Bottlenecks",
+              "objective": "Explain locating the limiting resource using measurements rather than assuming every delay needs more servers.",
+              "description": "Find limits on system throughput"
+            },
+            {
+              "id": "scaling/backpressure",
+              "title": "Backpressure",
+              "objective": "Explain slowing or rejecting incoming work when downstream capacity cannot keep up.",
+              "description": "Slow producers when consumers struggle"
+            },
+            {
+              "id": "scaling/load",
+              "title": "Load testing",
+              "objective": "Explain workload shape, concurrency and interpreting latency distributions under bounded synthetic load.",
+              "description": "Measure behavior under realistic demand"
+            }
+          ]
+        },
+        {
+          "id": "reliability",
+          "title": "Reliability",
+          "objective": "Contain failures and keep useful service available.",
+          "guidance": "Design for partial failures and make recovery assumptions explicit; redundancy alone is not a recovery plan.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "reliability/timeouts",
+              "title": "Timeouts",
+              "objective": "Explain limiting waits across dependency calls and preserving an overall request deadline.",
+              "description": "Bound waiting on slow dependencies"
+            },
+            {
+              "id": "reliability/retries",
+              "title": "Retries",
+              "objective": "Explain backoff, jitter and retry budgets without amplifying a dependency outage.",
+              "description": "Recover from temporary operation failures"
+            },
+            {
+              "id": "reliability/breakers",
+              "title": "Circuit breakers",
+              "objective": "Explain temporarily avoiding a failing dependency and deciding when to try it again.",
+              "description": "Stop repeatedly calling failing dependencies"
+            },
+            {
+              "id": "reliability/redundancy",
+              "title": "Redundancy",
+              "objective": "Explain independent capacity and shared failure risks such as regions, credentials or dependencies.",
+              "description": "Duplicate components to survive failures"
+            },
+            {
+              "id": "reliability/failover",
+              "title": "Failover",
+              "objective": "Explain switching to healthy capacity, detecting failure and avoiding split ownership.",
+              "description": "Switch traffic when systems fail"
+            },
+            {
+              "id": "reliability/recovery",
+              "title": "Disaster recovery",
+              "objective": "Explain data-loss and recovery-time targets and how a design can demonstrate recoverability.",
+              "description": "Recover service after major failures"
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security and privacy",
+          "objective": "Protect access, private data and limited resources.",
+          "guidance": "Mark trust boundaries and sensitive data flows in the design instead of treating security as a final checklist.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "security/authentication",
+              "title": "Authentication",
+              "objective": "Explain proving user or service identity and handling sessions or tokens across components.",
+              "description": "Verify who a caller is"
+            },
+            {
+              "id": "security/authorization",
+              "title": "Authorization",
+              "objective": "Explain enforcing resource-level permissions without relying only on client-side checks.",
+              "description": "Decide what callers may access"
+            },
+            {
+              "id": "security/encryption",
+              "title": "Encryption",
+              "objective": "Distinguish protection in transit and at rest and explain the importance of key access.",
+              "description": "Protect data from unauthorized reading"
+            },
+            {
+              "id": "security/limits",
+              "title": "Rate limiting",
+              "objective": "Compare common request-limiting approaches and the coordination cost of distributed limits.",
+              "description": "Bound request volume per caller"
+            },
+            {
+              "id": "security/abuse",
+              "title": "Abuse prevention",
+              "objective": "Explain input bounds, quotas and protecting costly operations from hostile or accidental overload.",
+              "description": "Limit harmful usage of services"
+            },
+            {
+              "id": "security/privacy",
+              "title": "Data privacy",
+              "objective": "Explain minimizing sensitive data, controlling access and propagating deletion through derived copies.",
+              "description": "Minimize exposure of personal information"
+            }
+          ]
+        },
+        {
+          "id": "observability",
+          "title": "Logging and monitoring",
+          "objective": "Collect evidence that explains user-visible problems.",
+          "guidance": "Choose signals for questions the system's maintainers need to answer, with clear cost and privacy limits.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "observability/logging",
+              "title": "Logging",
+              "objective": "Explain recording structured events with enough context to diagnose a request without exposing secrets.",
+              "description": "Record events for later investigation"
+            },
+            {
+              "id": "observability/metrics",
+              "title": "Metrics",
+              "objective": "Explain measuring traffic, latency, errors and saturation with bounded label combinations.",
+              "description": "Measure system behavior over time"
+            },
+            {
+              "id": "observability/tracing",
+              "title": "Tracing",
+              "objective": "Explain following a request between components and recognizing gaps caused by sampling.",
+              "description": "Follow requests across service boundaries"
+            },
+            {
+              "id": "observability/dashboards",
+              "title": "Dashboards",
+              "objective": "Explain organizing system signals around user journeys and decisions rather than every available metric.",
+              "description": "Visualize important operational system signals"
+            },
+            {
+              "id": "observability/alerting",
+              "title": "Alerting",
+              "objective": "Explain detecting meaningful user impact and connecting an alert to an owner and response.",
+              "description": "Notify people about actionable problems"
+            },
+            {
+              "id": "observability/correlation",
+              "title": "Correlation",
+              "objective": "Explain connecting logs, metrics and traces while distinguishing related events from proven causes.",
+              "description": "Connect signals from related operations"
+            }
+          ]
+        },
+        {
+          "id": "tradeoffs",
+          "title": "Design trade-offs",
+          "objective": "Explain why a choice fits and what it gives up.",
+          "guidance": "There is no universally best architecture. State the conditions under which an alternative would be better.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "tradeoffs/cap",
+              "title": "CAP",
+              "objective": "Explain the consistency-versus-availability choice during a network partition without treating CAP as choose-any-two.",
+              "description": "Understand guarantees during network partitions"
+            },
+            {
+              "id": "tradeoffs/latency",
+              "title": "Latency trade-offs",
+              "objective": "Explain the latency costs of coordination, remote dependencies and stronger guarantees.",
+              "description": "Balance response speed against guarantees"
+            },
+            {
+              "id": "tradeoffs/cost",
+              "title": "Cost",
+              "objective": "Compare compute, storage, transfer and operational effort when evaluating an architecture.",
+              "description": "Weigh infrastructure spending against needs"
+            },
+            {
+              "id": "tradeoffs/complexity",
+              "title": "Complexity",
+              "objective": "Explain the maintenance and failure-diagnosis costs introduced by additional components.",
+              "description": "Recognize operational costs of abstractions"
+            },
+            {
+              "id": "tradeoffs/ownership",
+              "title": "Ownership",
+              "objective": "Compare building and buying a capability using control, portability, support and lifecycle responsibilities.",
+              "description": "Assign responsibility for system components"
+            },
+            {
+              "id": "tradeoffs/migrations",
+              "title": "Migrations",
+              "objective": "Explain evolving a running design with compatible changes, staged traffic and a recovery path.",
+              "description": "Evolve systems while preserving service"
+            }
+          ]
+        },
+        {
+          "id": "examples",
+          "title": "Design examples",
+          "objective": "Put the pieces together with small, reasoned designs.",
+          "guidance": "These are discussion examples, not required coding projects. Start with assumptions and explain one reasonable design plus alternatives.",
+          "practice": "",
+          "topics": [
+            {
+              "id": "examples/shortener",
+              "title": "URL shortener",
+              "objective": "Reason through identifier generation, redirects, read-heavy traffic, caching and expired links.",
+              "description": "Design compact links and redirects"
+            },
+            {
+              "id": "examples/feed",
+              "title": "News feed",
+              "objective": "Compare generating feeds on reads versus writes, including popular accounts and freshness expectations.",
+              "description": "Deliver personalized streams of updates"
+            },
+            {
+              "id": "examples/chat",
+              "title": "Chat",
+              "objective": "Reason through live connections, message persistence, ordering, reconnection and offline delivery.",
+              "description": "Design real-time conversations between users"
+            },
+            {
+              "id": "examples/files",
+              "title": "File sharing",
+              "objective": "Reason through metadata, large-file uploads, access links, permissions and deletion.",
+              "description": "Store and share files securely"
+            },
+            {
+              "id": "examples/notifications",
+              "title": "Notifications",
+              "objective": "Reason through user preferences, multiple delivery channels, retries and duplicate suppression.",
+              "description": "Deliver timely messages across channels"
+            },
+            {
+              "id": "examples/tickets",
+              "title": "Ticket booking",
+              "objective": "Reason through limited inventory, concurrent reservations, expiry and preventing overselling.",
+              "description": "Reserve limited inventory without conflicts"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

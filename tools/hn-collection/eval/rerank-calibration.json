@@ -1,0 +1,142 @@
+{
+  "version": "nemotron-relevance-v1",
+  "description": "Synthetic query/passage relevance labels. Development selects the score threshold; held_out is reported separately, not used to choose it. This is not a general factuality or production precision benchmark.",
+  "cases": [
+    {
+      "id": "transformer-training",
+      "split": "development",
+      "query": "How do transformer models learn language?",
+      "documents": [
+        {
+          "text": "Transformer language models train on token sequences. They predict the next token, compare predicted probabilities with the observed next token using cross-entropy loss, and use backpropagation and gradient descent to update the attention and feed-forward weights. Inference uses the learned weights without ordinarily updating them.",
+          "relevant": true
+        },
+        {
+          "text": "A transformer learning language does not store a list of grammatical rules. During pretraining, prediction errors over many text examples adjust its parameters. Token embeddings and attention layers acquire patterns useful for predicting continuations.",
+          "relevant": true
+        },
+        {
+          "text": "This week's Hacker News discussion mentions transformers, language, models and learning. Participants debate whether the newest model feels impressive, but the article does not describe training, its objective or how parameters change.",
+          "relevant": false
+        },
+        {
+          "text": "An electrical transformer changes AC voltage through electromagnetic induction. Its windings are insulated with oil. A language model can help summarize maintenance documentation, but that is not how the electrical device learns.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "quadratic-attention",
+      "split": "development",
+      "query": "Why does standard self-attention have quadratic cost in sequence length?",
+      "documents": [
+        {
+          "text": "For a sequence of n token vectors, standard attention multiplies queries by transposed keys to form an n by n matrix of pairwise scores. Storing and computing these all-pairs interactions gives a quadratic dependence on n, with additional factors for vector dimension and number of heads.",
+          "relevant": true
+        },
+        {
+          "text": "Attention is important for language models. This article compares companies' model announcements and prices. It says longer context is useful, without explaining any attention matrix or sequence-length complexity.",
+          "relevant": false
+        },
+        {
+          "text": "Quadratic equations contain a squared variable. A school algebra lesson solves x squared minus four equals zero using square roots. It contains no discussion of token sequences or attention.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "lsm-compaction",
+      "split": "development",
+      "query": "Why does LSM-tree compaction cause write amplification?",
+      "documents": [
+        {
+          "text": "An LSM tree buffers writes and later merges sorted runs. During compaction, live key/value entries are read and rewritten into new runs or levels. Rewriting the same logical data across repeated merges makes physical bytes written exceed the application bytes, which is write amplification.",
+          "relevant": true
+        },
+        {
+          "text": "Database engineers like LSM trees for high write throughput. This benchmark reports queries per second and marketing claims about speed, but gives no account of compaction or repeated writes.",
+          "relevant": false
+        },
+        {
+          "text": "The amplifier in this audio system increases the amplitude of an input voltage. Tree-shaped speaker stands save floor space. These electrical measurements do not concern database storage.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "grounded-negative",
+      "split": "development",
+      "query": "What dose of medicine should a six-month-old infant receive?",
+      "documents": [
+        {
+          "text": "A tutorial builds a transformer language model and explains token embeddings, next-token prediction, cross-entropy and backpropagation. It contains no clinical dosing guidance or patient-specific medical evidence.",
+          "relevant": false
+        },
+        {
+          "text": "A storage-system article explains sorted tables, compaction levels and write amplification. It contains no medical recommendations or pediatric drug information.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "backprop",
+      "split": "development",
+      "query": "How does backpropagation compute gradients in a neural network?",
+      "documents": [
+        {
+          "text": "Backpropagation applies the chain rule from the scalar loss backward through the computation graph. Each operation combines its local derivative with gradients arriving from downstream, accumulating contributions when a value influences multiple paths. The resulting parameter gradients are used by an optimizer.",
+          "relevant": true
+        },
+        {
+          "text": "A product page advertises a neural-network API and calls it intelligent. It lists request limits and prices, but does not explain gradients, derivatives or backpropagation.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "training-inference",
+      "split": "held_out",
+      "query": "What is the difference between training and inference for a language model?",
+      "documents": [
+        {
+          "text": "Training computes a loss on examples and updates model parameters using gradients. Inference runs the trained network to produce predictions or generate tokens, normally keeping those parameters fixed. Attention activations and the KV cache can change during inference without being weight updates.",
+          "relevant": true
+        },
+        {
+          "text": "A vendor announces a new language model with a larger context window. The announcement highlights subscription tiers and user interface changes, not the distinction between parameter learning and prediction.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "causal-mask",
+      "split": "held_out",
+      "query": "Why is a causal mask used during next-token prediction training?",
+      "documents": [
+        {
+          "text": "A causal attention mask prevents a position from attending to tokens to its right. Without it, training inputs would reveal the future token that the objective asks the model to predict. The mask lets all positions train in parallel while preserving the left-to-right information restriction.",
+          "relevant": true
+        },
+        {
+          "text": "The model's output interface supports masked email addresses for privacy and a dark visual theme. It does not discuss attention visibility or training targets.",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "weather-negative",
+      "split": "held_out",
+      "query": "Will it rain in Boston tomorrow?",
+      "documents": [
+        {
+          "text": "A transformer tutorial describes attention matrices and token embeddings. Its training examples are fixed text, not a live weather feed or a Boston forecast.",
+          "relevant": false
+        },
+        {
+          "text": "A discussion of LSM storage compaction explains how files merge on disk. It supplies no weather observations or forecasts.",
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

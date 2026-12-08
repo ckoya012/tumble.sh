@@ -1,0 +1,11 @@
+[workspace]
+members = ["apps/api", "tools/hn-collection", "tools/github-collection", "tools/production-ops", "crates/*"]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+strip = true

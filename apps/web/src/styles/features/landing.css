@@ -1,0 +1,586 @@
+/* Quiet, shared chrome keeps the question and answer as the primary content. */
+.landing-header {
+  min-height: 88px;
+  border: 0;
+}
+.brand strong {
+  font-family: var(--font-brand);
+  font-size: var(--text-20);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.landing {
+  max-width: 1440px;
+  width: 100%;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  min-height: 0;
+}
+.hero {
+  padding: clamp(var(--space-40), 5vw, 5rem) clamp(var(--space-20), 5vw, 4.5rem);
+}
+.hero h1 {
+  margin: 0 0 var(--space-24);
+}
+.hero-dek {
+  max-width: 38ch;
+  font-size: clamp(var(--text-17), 1.6vw, var(--text-20));
+  line-height: var(--leading-relaxed);
+  color: var(--faded);
+  margin-bottom: var(--space-32);
+}
+.prompt-card {
+  border-color: var(--line);
+  border-radius: var(--radius-16);
+  padding: var(--space-20);
+  background: var(--paper-light);
+}
+.prompt-card label,
+.composer label {
+  font-size: var(--text-14);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: var(--leading-normal);
+}
+.prompt-card textarea {
+  min-height: 112px;
+  font-size: var(--text-18);
+  line-height: var(--leading-relaxed);
+}
+.prompt-card textarea::placeholder {
+  font-style: normal;
+}
+.primary-button {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--text-14);
+  min-height: 44px;
+}
+.primary-button b {
+  color: inherit;
+}
+
+.section-label h2 {
+  font-size: var(--text-16);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.recent {
+  margin-top: var(--space-40);
+}
+.recent ul,
+.recent li {
+  border: 0;
+}
+.recent a {
+  padding-block: var(--space-16);
+  font-size: var(--text-14);
+}
+
+.workspace-header {
+  background: var(--paper);
+}
+.panel-header span,
+.speaker,
+.user-message > span,
+.empty-turn,
+.read-only-note {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.panel-header h2 {
+  line-height: 1.35;
+}
+.assistant-copy {
+  max-width: 72ch;
+}
+.turn-actions {
+  flex-wrap: wrap;
+  row-gap: var(--space-8);
+}
+.state-card h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+button,
+summary {
+  touch-action: manipulation;
+}
+textarea {
+  caret-color: var(--signal);
+}
+.turns,
+.panel-viewport {
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+@media (max-width: 900px) {
+  .landing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    padding-bottom: var(--space-32);
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 5rem);
+  }
+
+  .hero-dek {
+    max-width: 48ch;
+  }
+}
+@media (max-width: 560px) {
+  .landing-header {
+    min-height: 76px;
+  }
+  .hero {
+    padding-top: 1.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+    line-height: 1.05;
+  }
+  .prompt-card {
+    padding: var(--space-16);
+  }
+  .primary-button b {
+    margin-left: var(--space-16);
+  }
+}
+
+/* Saved links and destructive actions are separate keyboard/touch targets. */
+.recent li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.recent a {
+  flex: 1;
+  min-width: 0;
+}
+.delete-saved {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-8);
+  padding: 0;
+  color: var(--faded);
+  background: transparent;
+}
+.delete-saved:disabled {
+  color: var(--faded);
+  cursor: wait;
+}
+@media (hover: hover) and (pointer: fine) {
+  .delete-saved:hover:not(:disabled) {
+    background: var(--paper-light);
+    color: var(--ink);
+  }
+}
+
+/* Landing input is text-only; source controls are a separate row below it. */
+.landing-prompt-form {
+  max-width: 780px;
+}
+.landing-prompt-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-10);
+}
+.landing-prompt-heading label {
+  font-size: var(--text-14);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+}
+.landing-prompt-heading > span {
+  color: var(--faded);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+.landing-prompt-form .prompt-card {
+  padding: var(--space-12) var(--space-16);
+}
+.landing-prompt-form .prompt-card textarea {
+  display: block;
+  min-height: 132px;
+  padding: var(--space-4) 0;
+}
+.landing-prompt-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  margin-top: var(--space-12);
+}
+.landing-knowledge-picker {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  margin: 0 0 var(--space-20);
+}
+.landing-knowledge-picker label {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-14);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+}
+.landing-knowledge-picker select {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  width: 100%;
+  max-width: 100%;
+  padding: var(--space-10) var(--space-32) var(--space-10) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-10);
+  color: var(--ink);
+  background: var(--paper-light);
+  font: inherit;
+  font-size: var(--text-16);
+}
+.landing-prompt-toolbar > .primary-button {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  margin: 0;
+  border-radius: var(--radius-10);
+}
+.landing-prompt-form .prompt-card:focus-within {
+  border-color: var(--signal);
+}
+
+@media (pointer: coarse) {
+  .turn-action {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .prompt-edit-actions button {
+    min-height: 44px;
+  }
+}
+
+/* Public article discovery complements, rather than competes with, the composer. */
+.whats-new {
+  min-width: 0;
+}
+.discovery-empty {
+  margin: 0 0 var(--space-20);
+  color: var(--faded);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+}
+.discovery-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.discovery-list > li {
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.discovery-list > li:first-child {
+  padding-top: 0;
+}
+
+.discovery-source {
+  display: block;
+  margin-top: var(--space-12);
+  color: var(--faded);
+  font-size: var(--text-13);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+}
+.discovery-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  margin-top: var(--space-6);
+  color: var(--faded);
+  font-size: var(--text-12);
+  line-height: var(--leading-relaxed);
+}
+.discovery-meta a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .discovery-source,
+  .discovery-meta a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Compact news headlines; learning questions have their own separate section. */
+.discovery-list > li {
+  padding: var(--space-12) 0;
+}
+.discovery-list .discovery-source {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: var(--text-15);
+  line-height: var(--leading-normal);
+  font-weight: 500;
+  text-decoration: none;
+}
+.discovery-list .discovery-meta {
+  margin-top: var(--space-4);
+}
+@media (hover: hover) and (pointer: fine) {
+  .discovery-list .discovery-source:hover {
+    color: var(--signal);
+    text-decoration: underline;
+  }
+}
+
+/* A compact desktop utility row must not preserve an empty logo-sized masthead. */
+@media (min-width: 901px) {
+  .learning-content .landing-header {
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
+    padding-block: calc(var(--space-6) + env(safe-area-inset-top, 0px)) var(--space-6);
+  }
+  .learning-content .hero {
+    padding-top: var(--space-24);
+  }
+}
+
+/* Homepage polish: respond to usable space, including a resized saved-history sidebar. */
+.landing-shell {
+  container: homepage / inline-size;
+}
+.landing-shell .landing {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-40);
+  max-width: 1080px;
+  padding: var(--space-24) clamp(var(--space-20), 4cqi, var(--space-48)) var(--space-48);
+}
+.landing-shell .hero {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+.landing-shell .hero h1 {
+  margin: 0 0 var(--space-20);
+  font-size: clamp(2.75rem, 6cqi, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.landing-shell .hero-dek {
+  max-width: 44ch;
+  margin: 0 0 var(--space-32);
+  font-size: var(--text-17);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.landing-shell .landing-prompt-form {
+  max-width: none;
+}
+.landing-shell .landing-question-field,
+.landing-shell .landing-question-field .prompt-card {
+  width: 100%;
+  max-width: none;
+}
+.landing-shell .landing-knowledge-picker {
+  margin-bottom: var(--space-24);
+}
+.landing-shell .landing-prompt-heading {
+  gap: var(--space-8) var(--space-16);
+}
+.landing-shell .landing-prompt-heading label {
+  flex: 1 1 200px;
+}
+.landing-shell .landing-prompt-heading > span {
+  white-space: nowrap;
+}
+.landing-shell .prompt-card {
+  padding: var(--space-16);
+  border-color: var(--line-strong);
+}
+.landing-shell .prompt-card:focus-within {
+  border-color: var(--signal);
+}
+.landing-shell .prompt-card textarea {
+  min-height: 120px;
+  font-size: var(--text-17);
+  line-height: var(--leading-relaxed);
+}
+.landing-shell .landing-prompt-toolbar {
+  margin-top: var(--space-8);
+}
+.landing-shell .landing-prompt-toolbar > .primary-button {
+  padding-inline: var(--space-20);
+  font-weight: 600;
+}
+
+/* Secondary learning paths stay below the composer at every width. */
+.landing-discovery {
+  display: grid;
+  gap: 36px;
+  min-width: 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.landing-discovery h2 {
+  margin: 0 0 var(--space-16);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
+  font-weight: 600;
+}
+.landing-discovery .section-label {
+  margin: 0;
+}
+.exploration-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.exploration-cards li {
+  min-width: 0;
+}
+.exploration-cards a,
+.landing-discovery .roadmap-entry > a {
+  display: flex;
+  min-height: 88px;
+  height: 100%;
+  padding: var(--space-20);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--paper-light);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.exploration-cards a {
+  align-items: center;
+  color: var(--ink);
+  font-size: var(--text-15);
+  line-height: var(--leading-normal);
+  font-weight: 500;
+}
+.landing-discovery .roadmap-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.landing-discovery .roadmap-entry > h2,
+.landing-discovery .roadmap-entry > p {
+  grid-column: 1 / -1;
+}
+.landing-discovery .roadmap-entry > h2 {
+  margin-bottom: 0;
+}
+.landing-discovery .roadmap-entry > p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-14);
+}
+.landing-discovery .roadmap-entry > a {
+  position: relative;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-right: 44px;
+}
+.landing-discovery .roadmap-entry > a strong {
+  font-size: var(--text-15);
+  font-weight: 600;
+  line-height: var(--leading-normal);
+}
+.landing-discovery .roadmap-entry > a span {
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: var(--faded);
+}
+.roadmap-entry-arrow {
+  display: none;
+}
+.landing-discovery .roadmap-entry-arrow {
+  display: block;
+  position: absolute;
+  right: 16px;
+  top: 22px;
+}
+.landing-discovery .discovery-list > li {
+  padding-block: var(--space-12);
+}
+.landing-discovery .discovery-list > li:first-child {
+  padding-top: 0;
+}
+.landing-discovery .discovery-source {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.landing-discovery .discovery-meta {
+  font-size: var(--text-13);
+}
+.landing-discovery .discovery-empty {
+  margin: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .exploration-cards a:hover,
+  .landing-discovery .roadmap-entry > a:hover {
+    background: var(--paper-deep);
+    border-color: var(--line-strong);
+  }
+}
+@container homepage (min-width: 600px) {
+  .exploration-cards,
+  .landing-discovery .roadmap-entry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container homepage (min-width: 900px) {
+  .exploration-cards,
+  .landing-discovery .roadmap-entry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container homepage (max-width: 439px) {
+  .landing-shell .landing {
+    gap: var(--space-32);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-32);
+  }
+  .landing-shell .hero-dek {
+    margin-bottom: var(--space-24);
+    font-size: var(--text-16);
+  }
+  .landing-shell .landing-prompt-form .prompt-card {
+    padding: var(--space-12);
+  }
+  .landing-shell .prompt-card textarea {
+    min-height: 112px;
+    font-size: var(--text-16);
+  }
+  .landing-shell .landing-prompt-toolbar > .primary-button {
+    padding-inline: var(--space-16);
+  }
+}

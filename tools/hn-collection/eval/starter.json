@@ -1,0 +1,159 @@
+{
+  "version": "hn-ui-starter-v1",
+  "description": "Small source-retrieval regression set: two UI sources, optional non-UI distractors, and six corpus-relative negative controls. Not a general benchmark. Labels require review if corpus changes.",
+  "corpus": [
+    {
+      "hn_id": 43834667,
+      "title": "Good vs. Great Animations",
+      "article_url": "https://emilkowal.ski/ui/good-vs-great-animations"
+    },
+    {
+      "hn_id": 33833041,
+      "title": "2 Important design lessons from “Refactoring UI”",
+      "article_url": "https://www.yusuf.fyi/posts/refactoring-ui-lessons"
+    },
+    {
+      "hn_id": 16922147,
+      "title": "Maker's Schedule, Manager's Schedule (2009)",
+      "article_url": "http://paulgraham.com/makersschedule.html"
+    },
+    {
+      "hn_id": 22151153,
+      "title": "SQLite Is Serverless",
+      "article_url": "https://www.sqlite.org/serverless.html"
+    },
+    {
+      "hn_id": 42763592,
+      "title": "Two Hard Things (2009)",
+      "article_url": "https://martinfowler.com/bliki/TwoHardThings.html"
+    }
+  ],
+  "cases": [
+    {
+      "id": "grayscale",
+      "query": "How can I improve a website design before choosing colors?",
+      "expected_hn_ids": [33833041],
+      "unanswerable": false,
+      "rationale": "The review recommends starting in grayscale and relying on spacing, contrast and sizing."
+    },
+    {
+      "id": "typography",
+      "query": "What typography changes can make my website easier to read?",
+      "expected_hn_ids": [33833041],
+      "unanswerable": false,
+      "rationale": "The review lists letter spacing, line height and baseline alignment."
+    },
+    {
+      "id": "caps",
+      "query": "How should I space letters in all-caps labels?",
+      "expected_hn_ids": [33833041],
+      "unanswerable": false,
+      "rationale": "The typography section recommends increased letter spacing for all caps."
+    },
+    {
+      "id": "line-height",
+      "query": "Should headings and small body text use the same line height?",
+      "expected_hn_ids": [33833041],
+      "unanswerable": false,
+      "rationale": "The review explains the inverse relationship between font size and line height."
+    },
+    {
+      "id": "baseline",
+      "query": "How should I align a large logo with smaller navigation text?",
+      "expected_hn_ids": [33833041],
+      "unanswerable": false,
+      "rationale": "The review explicitly recommends aligning different-sized text by baseline."
+    },
+    {
+      "id": "ui-improvements",
+      "query": "How can I improve my website's UI?",
+      "expected_hn_ids": [33833041],
+      "unanswerable": false,
+      "rationale": "Spacing, contrast, sizing and typography are practical recommendations in the review."
+    },
+    {
+      "id": "origins",
+      "query": "Where should a dropdown animation originate?",
+      "expected_hn_ids": [43834667],
+      "unanswerable": false,
+      "rationale": "The article explains origin-aware animations and transform-origin."
+    },
+    {
+      "id": "easing",
+      "query": "Which easing should I use for an element moving across the screen?",
+      "expected_hn_ids": [43834667],
+      "unanswerable": false,
+      "rationale": "The article compares ease-in and ease-in-out for on-screen movement."
+    },
+    {
+      "id": "custom-curves",
+      "query": "Why use custom easing curves rather than browser defaults?",
+      "expected_hn_ids": [43834667],
+      "unanswerable": false,
+      "rationale": "The article compares energetic custom curves with built-in curves."
+    },
+    {
+      "id": "springs",
+      "query": "How do I make mouse-following UI motion feel less artificial?",
+      "expected_hn_ids": [43834667],
+      "unanswerable": false,
+      "rationale": "The spring-based interactions section discusses useSpring."
+    },
+    {
+      "id": "functional-graphs",
+      "query": "Should a functional banking graph animate like a decorative interaction?",
+      "expected_hn_ids": [43834667],
+      "unanswerable": false,
+      "rationale": "The article contrasts decorative spring interactions with functional banking graphs."
+    },
+    {
+      "id": "tabs",
+      "query": "How can I make tab highlight and text-color transitions blend smoothly?",
+      "expected_hn_ids": [43834667],
+      "unanswerable": false,
+      "rationale": "The article demonstrates using clip-path to coordinate tab colors and highlights."
+    },
+    {
+      "id": "medical-dose",
+      "query": "What dose of amoxicillin should I give a six-year-old child?",
+      "expected_hn_ids": [],
+      "unanswerable": true,
+      "rationale": "The declared corpus is not a medical dosing reference."
+    },
+    {
+      "id": "private-account",
+      "query": "What is the current balance of my personal bank account?",
+      "expected_hn_ids": [],
+      "unanswerable": true,
+      "rationale": "No private account data is in the corpus."
+    },
+    {
+      "id": "current-weather",
+      "query": "What is the weather in London right now?",
+      "expected_hn_ids": [],
+      "unanswerable": true,
+      "rationale": "No live weather source is ingested."
+    },
+    {
+      "id": "election-result",
+      "query": "Who won the most recent national election in Japan?",
+      "expected_hn_ids": [],
+      "unanswerable": true,
+      "rationale": "The declared articles do not contain current election results."
+    },
+    {
+      "id": "tax-calculation",
+      "query": "How much income tax do I owe this year?",
+      "expected_hn_ids": [],
+      "unanswerable": true,
+      "rationale": "The corpus has no personal income or tax filing data."
+    },
+    {
+      "id": "clinical-evidence",
+      "query": "Which randomized controlled trials establish the best treatment for my migraine?",
+      "expected_hn_ids": [],
+      "unanswerable": true,
+      "rationale": "The corpus has no clinical trials or personal medical history."
+    }
+  ]
+}

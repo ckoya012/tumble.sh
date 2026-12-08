@@ -1,0 +1,86 @@
+# Production stack on the VM. `just deploy` copies this file to /opt/tumble/compose.yaml.
+# Secrets come from /opt/tumble/.env, which never leaves the server.
+#
+# The project name stays "tumble" so the existing tumble_tumble-postgres volume is reused.
+# Changing it would start an empty database.
+name: tumble
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tumble
+      POSTGRES_USER: tumble
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - tumble-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tumble']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  app:
+    # TUMBLE_TAG is the image's short commit hash, set by `just deploy`.
+    image: ${TUMBLE_REGISTRY:-654654478678.dkr.ecr.us-east-1.amazonaws.com}/tumble:${TUMBLE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - '80:3001'
+    environment:
+      DATABASE_URL: postgres://tumble:${POSTGRES_PASSWORD}@db:5432/tumble
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?Set OPENROUTER_API_KEY in .env}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openai/gpt-oss-120b}
+      OPENROUTER_PROVIDER: ${OPENROUTER_PROVIDER:-cerebras/fp16}
+      MODEL_PRICING_JSON: ${MODEL_PRICING_JSON:-[]}
+      CONCEPT_MODEL: ${CONCEPT_MODEL:-}
+      API_ADDR: '0.0.0.0:3001'
+      STATIC_DIR: apps/web/dist
+      MAX_EXPLORATION_DEPTH: ${MAX_EXPLORATION_DEPTH:-20}
+      MAX_EXPLORATION_NODES: ${MAX_EXPLORATION_NODES:-100}
+      MAX_TURNS_PER_PANEL: ${MAX_TURNS_PER_PANEL:-30}
+      MAX_CONCURRENT_GENERATIONS: ${MAX_CONCURRENT_GENERATIONS:-4}
+      # Knowledge-base search stays off until these are set in .env, for example
+      # KB_CONFIG_PATH=/config/knowledge-platform.json and KB_SEARCH_BACKEND=turbopuffer.
+      # The app reads the config once at startup, so restart it after changing them.
+      # Questions are embedded with the same OpenAI model as the index (synchronous endpoint).
+      KB_CONFIG_PATH: ${KB_CONFIG_PATH:-}
+      KB_SEARCH_BACKEND: ${KB_SEARCH_BACKEND:-}
+      TURBOPUFFER_READ_API_KEY: ${TURBOPUFFER_READ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-}
+    volumes:
+      - ./ingestion/config:/config:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # One-off ingestion commands; never started by `up`. Run through the Justfile recipes:
+  # `just hn-hourly`, `just github-trending`, `just ingest-check`.
+  ingestion:
+    image: ${TUMBLE_REGISTRY:-654654478678.dkr.ecr.us-east-1.amazonaws.com}/tumble-ingestion:${TUMBLE_TAG:-latest}
+    profiles: ['ingestion']
+    working_dir: /app
+    environment:
+      DATABASE_URL: postgres://tumble:${POSTGRES_PASSWORD}@db:5432/tumble
+      # Embeddings go through the OpenAI Batch API. Set INGESTION_OPENAI_API_KEY to a separate key
+      # (or project) with its own spending limit; it falls back to OPENAI_API_KEY.
+      OPENAI_API_KEY: ${INGESTION_OPENAI_API_KEY:-${OPENAI_API_KEY:-}}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-}
+      OPENAI_BATCH_MAX_INPUTS: ${OPENAI_BATCH_MAX_INPUTS:-}
+      OPENAI_BATCH_MAX_IN_FLIGHT: ${OPENAI_BATCH_MAX_IN_FLIGHT:-}
+      # Pace of synchronous embedding (HN incremental and Trending); empty means 500,000 tokens
+      # per minute, half of the project's limit, leaving the rest for questions from the app.
+      OPENAI_SYNC_TOKENS_PER_MINUTE: ${OPENAI_SYNC_TOKENS_PER_MINUTE:-}
+      TURBOPUFFER_API_KEY: ${TURBOPUFFER_API_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      KB_CONFIG_PATH: /config/knowledge-platform.json
+    volumes:
+      - ./ingestion/config:/config:ro
+      - ./ingestion/state:/app/tmp
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  tumble-postgres:

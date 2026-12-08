@@ -1,0 +1,20 @@
+[package]
+name = "tumble-ingestion-session"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+tumble-ingestion-state = { path = "../ingestion-state" }
+tumble-ingestion-adapters = { path = "../ingestion-adapters" }
+tumble-catalog = { path = "../catalog" }
+futures-util = "0.3"
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+sqlx = { version = "0.8", default-features = false, features = [
+  "postgres",
+  "runtime-tokio-rustls",
+] }
+text-splitter = { version = "0.33", features = ["markdown", "tiktoken-rs"] }
+tiktoken-rs = "0.12"

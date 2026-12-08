@@ -1,0 +1,183 @@
+/* User-sized desktop navigation with a reserved, non-overlapping scrollbar gutter. */
+.learning-shell {
+  grid-template-columns: var(--sidebar-width, 300px) minmax(0, 1fr);
+}
+.learning-shell.sidebar-collapsed {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+.sidebar-history {
+  scrollbar-gutter: stable;
+  padding-right: var(--space-10);
+}
+.sidebar-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+.sidebar-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: transparent;
+}
+.sidebar-resize-handle:focus-visible::after,
+.sidebar-resizing .sidebar-resize-handle::after {
+  background: var(--signal);
+}
+.sidebar-resizing,
+.sidebar-resizing * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+.learning-content .landing-header > .help-button {
+  margin-left: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sidebar-resize-handle:hover::after {
+    background: var(--signal);
+  }
+}
+@media (min-width: 901px) {
+  .learning-shell:not(.sidebar-collapsed) .landing-header > .brand {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar-resize-handle {
+    display: none;
+  }
+}
+
+.knowledge-label-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.knowledge-info {
+  display: inline-flex;
+  align-items: center;
+}
+.knowledge-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 32px;
+  height: 32px;
+  padding: 0 0 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--faded);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.knowledge-info-button > svg {
+  flex: none;
+}
+.knowledge-info-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: var(--z-tooltip);
+  display: grid;
+  gap: var(--space-8);
+  width: min(320px, 100%);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-10);
+  background: var(--paper-light);
+  color: var(--ink);
+  box-shadow: var(--shadow-popover);
+  font: 400 var(--text-14)/var(--leading-normal) var(--font-sans);
+}
+@media (hover: hover) and (pointer: fine) {
+  .knowledge-info-button:hover {
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+}
+@media (pointer: coarse) {
+  .knowledge-info-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Brand and navigation are separate vertically stacked actions in either rail state. */
+.sidebar-compact-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sidebar-compact-brand .brand-logo {
+  width: 36px;
+  height: 36px;
+}
+.learning-sidebar > .sidebar-icon,
+.learning-drawer > .sidebar-icon {
+  align-self: flex-start;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sidebar-compact-brand:hover {
+    background: var(--paper-deep);
+  }
+}
+
+/* Stable brand/navigation controls: no hover-swapping the tumble artwork. */
+.learning-sidebar-heading > .sidebar-icon {
+  flex: none;
+}
+.sidebar-new {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.sidebar-new > svg {
+  flex: none;
+}
+
+/* Keep rail controls compact without shrinking their 44px interaction targets. */
+.sidebar-collapsed .learning-sidebar {
+  gap: var(--space-10);
+}
+.learning-shell {
+  overflow-x: clip;
+}
+
+/* Shared sidebar action typography and alignment; input size remains phone-safe. */
+.sidebar-new,
+.sidebar-content-search {
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-10);
+  font-family: inherit;
+  font-size: var(--text-14);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+}
+.learning-search-controls input {
+  font-family: inherit;
+  font-size: var(--text-16);
+}
+.learning-search-controls input::placeholder {
+  font: inherit;
+  color: var(--faded);
+  opacity: 1;
+}

@@ -1,0 +1,9 @@
+# Install as /etc/logrotate.d/tumble for the ingestion cron logs.
+/var/log/tumble/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    copytruncate
+}

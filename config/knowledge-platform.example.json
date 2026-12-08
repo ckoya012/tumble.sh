@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "services": {
+    "turbopuffer": {
+      "region": "gcp-us-central1",
+      "api_key_env": "TURBOPUFFER_API_KEY"
+    },
+    "openai": {
+      "api_key_env": "OPENAI_API_KEY"
+    }
+  },
+  "knowledge_bases": [
+    {
+      "id": "hacker_news",
+      "name": "Hacker News",
+      "description": "Articles and discussions shared on Hacker News.",
+      "enabled": true,
+      "namespace": "hn-example-v1",
+      "embedding": {
+        "model": "text-embedding-3-small",
+        "dimensions": 256
+      },
+      "ingestion": {
+        "adapter": "hn_firebase",
+        "options": {
+          "min_score": 2
+        }
+      },
+      "discovery": {
+        "timestamp": "source_created_at",
+        "rank": "source_score"
+      },
+      "policy": {
+        "max_documents": 10000
+      }
+    },
+    {
+      "id": "github_trending",
+      "name": "GitHub Trending",
+      "description": "Public repository README files observed on daily GitHub Trending.",
+      "enabled": false,
+      "namespace": "github-example-v1",
+      "embedding": {
+        "model": "text-embedding-3-small",
+        "dimensions": 256
+      },
+      "ingestion": {
+        "adapter": "github_trending",
+        "options": {
+          "max_repositories": 25
+        }
+      },
+      "discovery": {
+        "timestamp": "collected_at",
+        "rank": "collected_at"
+      },
+      "policy": {
+        "max_documents": 10000
+      }
+    }
+  ]
+}

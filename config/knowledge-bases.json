@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hacker_news",
+    "name": "Hacker News articles",
+    "description": "Articles shared on Hacker News, with source links.",
+    "enabled_by_default": true
+  },
+  {
+    "id": "github_trending",
+    "name": "GitHub Trending",
+    "description": "README files collected from daily trending repositories.",
+    "enabled_by_default": false
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "name": "tumble",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,red \"bun run dev:api\" \"bun run dev:web:wait\"",
+    "dev:api": "bun run roadmaps:generate && cargo run -p tumble-api",
+    "dev:web": "bun run roadmaps:generate && bun run --cwd apps/web dev",
+    "dev:web:wait": "bun scripts/wait-for-api.mjs && bun run dev:web",
+    "build": "bun run roadmaps:generate && cargo build --release --workspace && bun run --cwd apps/web build",
+    "test": "cargo test --workspace && bun run --cwd apps/web test",
+    "typecheck": "bun run --cwd apps/web typecheck",
+    "db:up": "docker compose up -d --wait db",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f db",
+    "test:e2e": "playwright test",
+    "secrets:staged": "pre-commit run",
+    "secrets:history": "gitleaks git . --log-opts=--all --redact=100 --ignore-gitleaks-allow --gitleaks-ignore-path=/dev/null --config=.gitleaks.toml --no-color --no-banner",
+    "hooks:install": "pre-commit install",
+    "ops:monitor": "cargo run -p tumble-ops -- monitor",
+    "hn:incremental": "cargo run -p hn-collection -- incremental",
+    "hn:backfill": "cargo run -p hn-collection -- backfill",
+    "hn:report": "cargo run -p hn-collection -- report",
+    "db:update": "cargo run -p tumble-ops -- --db-update",
+    "github:daily": "cargo run -p github-collection -- trending --execute",
+    "roadmaps:generate": "bun scripts/export-roadmaps.mjs",
+    "roadmaps:check": "bun scripts/export-roadmaps.mjs --check",
+    "latency:summary": "cargo run -p tumble-ops -- latency-summary"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "concurrently": "^9.2.1",
+    "jsdom": "^26.1.0"
+  },
+  "engines": {
+    "bun": ">=1.4.3"
+  },
+  "packageManager": "bun@1.4.3"
+}

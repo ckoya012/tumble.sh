@@ -1,0 +1,9 @@
+encryptionsalt: v1:T+/V6faIGbU=:v1:0h5uEVL/2p6MWb+9:nDZbN410xD6mzp9VAgT73Dgwu6T5DQ==
+config:
+  aws:region: us-east-1
+  cloudflare:apiToken:
+    secure: v1:ygUvQGVCmq/O6wW4:KaN8qxPTx0K1pyzRSs9EEdFg5p5Dkzg6IgujRWs1HXk7UpX67SzPxRfxKnNw3OfhMf9fPW/m0BZJBtTxyA//LMoOHXV4
+  tumble:hetznerIp: 2.28.126.18
+  hcloud:token:
+    secure: v1:7ZcKaXekxd0KFkoV:UJImRy14UAUdkg1ThIhWeRIIP8FRofUTVWF8z72WvQdfoiMqAVcrTIdwVPaBitULxWeCGeP8iN59nw1NtWDgqHPcmf/DRQFQtdk3JjfLDp4=
+  tumble:hetznerServerName: tumble.sh

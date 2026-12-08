@@ -1,0 +1,449 @@
+/* Branding belongs to exploration navigation; the workspace header is contextual. */
+.sidebar-brand {
+  min-width: 0;
+  gap: var(--space-8);
+  padding: 0;
+  min-height: 44px;
+}
+.sidebar-brand .brand-logo,
+.learning-sidebar > .sidebar-icon .brand-logo {
+  width: 36px;
+  height: 36px;
+}
+.sidebar-brand strong {
+  white-space: nowrap;
+}
+.workspace-header {
+  grid-template-rows: auto;
+  align-items: center;
+  min-height: 72px;
+}
+.workspace-header > .breadcrumbs {
+  grid-column: 1;
+  grid-row: 1;
+  border-top: 0;
+  padding: var(--space-12) var(--space-16);
+}
+.workspace-header > .workspace-actions {
+  margin-right: var(--space-16);
+}
+.workspace-header .simple-breadcrumbs ol > li[data-kind="root"] {
+  flex: 0 1 auto;
+}
+@media (max-width: 600px) {
+  .workspace-header {
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+  .workspace-header > .workspace-actions {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+    padding-block: var(--space-4);
+    margin-right: var(--space-12);
+  }
+  .workspace-header > .breadcrumbs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: var(--space-4) var(--space-8);
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Mobile chrome: two purposeful rows, not stacked desktop header fragments. */
+.mobile-learning-brand {
+  display: none;
+}
+.workspace-path-row {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.workspace-path-row > .breadcrumbs {
+  border-top: 0;
+  padding: var(--space-12) var(--space-16);
+}
+.mobile-panel-navigation {
+  display: none;
+}
+@media (max-width: 900px) {
+  .learning-content {
+    position: relative;
+  }
+  .learning-content:has(.workspace-shell) {
+    display: block;
+    /* Keep the chat in the visible area while the on-screen keyboard is open. */
+    top: var(--keyboard-viewport-top, 0px);
+    height: var(--keyboard-viewport-height, 100dvh);
+  }
+  .mobile-learning-brand {
+    position: absolute;
+    top: env(safe-area-inset-top, 0px);
+    left: max(8px, env(safe-area-inset-left, 0px));
+    z-index: var(--z-header-control);
+    display: flex;
+    align-items: center;
+    height: 56px;
+    gap: var(--space-4);
+  }
+  .mobile-learning-brand .sidebar-mobile-trigger {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-8);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .learning-content .landing-header {
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
+    padding-block: 0;
+  }
+  .learning-content .landing-header > .brand {
+    display: flex;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+  .learning-content .landing-header .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+  .learning-content .landing-header .brand strong {
+    white-space: nowrap;
+  }
+  .learning-content .landing-header > .help-button {
+    margin-left: auto;
+  }
+  .workspace-header {
+    grid-template-rows: 56px auto;
+    min-height: 0;
+  }
+  .workspace-header > .workspace-actions {
+    grid-row: 1;
+    justify-self: end;
+    padding: 0;
+    gap: var(--space-4);
+  }
+  .workspace-path-row {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--space-8);
+    border-top: 1px solid var(--line);
+  }
+  .workspace-path-row > .breadcrumbs {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2) 0;
+    border: 0;
+  }
+  .mobile-panel-navigation {
+    flex: none;
+    gap: var(--space-2);
+  }
+  .mobile-panel-navigation button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-8);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mobile-panel-navigation svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .panel-stage:has(.panel-previous),
+  .panel-stage:has(.panel-next) {
+    padding: 0;
+  }
+  .panel-stage:has(.panel-previous)::before {
+    display: none;
+  }
+  .panel-viewport {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+  .panel-track[data-panel-count] {
+    width: 100%;
+  }
+  .panel-track[data-panel-count] .conversation-panel {
+    width: 100%;
+    flex: 0 0 100%;
+    border-right: 0;
+    scroll-snap-align: none;
+  }
+  .panel-track .conversation-panel:not([data-active]) {
+    display: none;
+  }
+  .mobile-more-menu {
+    position: static;
+  }
+  .mobile-more-menu > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-more-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-more-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-12);
+    background: var(--paper-light);
+    box-shadow: var(--shadow-popover);
+  }
+  .mobile-more-popover .share-menu {
+    position: static;
+  }
+  .mobile-more-popover .share-menu > div {
+    right: 0;
+    top: calc(100% + 4px);
+    max-width: calc(100vw - 24px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-panel-navigation button:hover {
+    background: var(--paper-deep);
+  }
+}
+.turns-title {
+  display: none;
+}
+
+/* Phones: one bar with the topic title; the panel header keeps only its Stop control. */
+@media (max-width: 900px) {
+  .workspace-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .workspace-title {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    padding-left: 60px;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: var(--text-16);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .workspace-header > .workspace-actions {
+    grid-column: 2;
+    margin: 0 var(--space-8) 0 0;
+  }
+  .panel-header {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .panel-header span,
+  .panel-header i {
+    display: none;
+  }
+  .panel-header > div:has(.stop-button) {
+    padding: var(--space-8) var(--space-16);
+    border-bottom: 1px solid var(--line);
+  }
+  .turns-title {
+    display: block;
+    margin: var(--space-4) 0 var(--space-16);
+    color: var(--ink);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+  /* While typing, the answer and composer get all of the space above the keyboard. */
+  html[data-keyboard-open] .workspace-header,
+  html[data-keyboard-open] .mobile-learning-brand {
+    display: none;
+  }
+  /* One row: the field, then send. The field grows upward as the prompt wraps. */
+  .composer {
+    padding: var(--space-8) var(--space-16) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  }
+  .composer-surface {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: var(--space-2);
+    padding: var(--space-4);
+  }
+  .composer-controls {
+    display: contents;
+  }
+  .composer-surface > textarea {
+    min-height: 40px;
+    padding: var(--space-8) var(--space-6);
+  }
+  .workspace-title {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  .workspace-shell:has(.conversation-panel[data-active][data-title-scrolled]) .workspace-title {
+    opacity: 1;
+  }
+  /* Still focused after navigation, so clip it rather than removing it. */
+  .panel-header h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 900px) {
+  .workspace-path-row {
+    display: grid;
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+  }
+  .workspace-path-row:has(.panel-previous) {
+    grid-template-columns: 44px minmax(0, 1fr) 0;
+  }
+  .workspace-path-row:has(.panel-next) {
+    grid-template-columns: 0 minmax(0, 1fr) 44px;
+  }
+  .workspace-path-row:has(.panel-previous):has(.panel-next) {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+  .workspace-path-row > .breadcrumbs {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .mobile-panel-navigation {
+    display: contents;
+  }
+  .mobile-panel-navigation .panel-previous {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mobile-panel-navigation .panel-next {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 900px) {
+  .mobile-more-popover {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 160px;
+  }
+  .mobile-more-popover .help-button,
+  .mobile-more-popover .map-button,
+  .mobile-more-popover .summary-button,
+  .mobile-more-popover .share-menu > summary {
+    display: flex;
+    justify-content: flex-start;
+    gap: var(--space-12);
+    width: 100%;
+    padding: 0 var(--space-12);
+    font-size: var(--text-14);
+  }
+  .mobile-more-popover .share-menu {
+    margin: 0;
+    width: 100%;
+  }
+}
+
+/* Sidebar icons are navigation controls; tumble branding appears inside the drawer only. */
+.learning-content .landing-header {
+  justify-content: space-between;
+}
+@media (max-width: 900px) {
+  .learning-content .landing-header {
+    padding-left: 60px;
+  }
+  .workspace-header > .workspace-actions {
+    margin-left: 60px;
+  }
+}
+
+.sidebar-history li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: center;
+}
+.sidebar-history li > .delete-saved {
+  position: static;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+}
+@media (pointer: coarse) {
+  .sidebar-history li {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .sidebar-history li > .delete-saved {
+    width: 44px;
+  }
+}
+
+/* Keep reading panels comfortable when desktop navigation consumes available width.
+   Hide rather than unmount the parent so drafts and running responses survive resizing. */
+.workspace-shell {
+  container: conversation / inline-size;
+}
+@container conversation (width < 1000px) {
+  .panel-viewport {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+  .panel-track[data-panel-count] {
+    width: 100%;
+  }
+  .panel-track[data-panel-count] .conversation-panel {
+    width: 100%;
+    flex: 0 0 100%;
+    border-right: 0;
+    scroll-snap-align: none;
+  }
+  .panel-track .conversation-panel:not([data-active]) {
+    display: none;
+  }
+  .panel-track .panel-header > div,
+  .panel-track .panel-header h2,
+  .panel-track .turn {
+    max-width: 850px;
+    margin-inline: auto;
+  }
+}
+
+.landing-question-field {
+  min-width: 0;
+}
+.landing-shell .prompt-card [data-slot="textarea"] {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.turn > .prompt-actions {
+  justify-content: flex-end;
+  margin-top: -4px;
+  margin-bottom: var(--space-12);
+}

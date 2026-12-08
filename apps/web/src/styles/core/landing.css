@@ -1,0 +1,116 @@
+@layer landing {
+  .landing-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+  }
+  .landing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-20) clamp(var(--space-16), 5vw, 5rem);
+    background: var(--paper);
+  }
+
+  .landing {
+    isolation: isolate;
+    position: relative;
+    display: grid;
+  }
+  .hero h1 {
+    max-width: 980px;
+    font-weight: 400;
+  }
+  .hero-dek {
+    margin: 0 0 var(--space-48);
+  }
+  .prompt-card {
+    position: relative;
+    max-width: 780px;
+    border: 1px solid var(--ink);
+  }
+  .prompt-card::before {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    top: 0.95rem;
+    color: var(--faded);
+    font: var(--text-14) var(--font-sans);
+    letter-spacing: 0.08em;
+  }
+  .prompt-card label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font: 700 var(--text-14) var(--font-sans);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .prompt-card textarea {
+    width: 100%;
+    resize: vertical;
+    border: 0;
+    padding: var(--space-8) 0;
+    color: var(--ink);
+    background: transparent;
+  }
+  .prompt-card textarea:focus {
+    outline: 0;
+  }
+  .prompt-card textarea::placeholder {
+    color: var(--faded);
+  }
+  .primary-button {
+    border: 1px solid var(--ink);
+    padding: 0.82rem var(--space-16);
+    color: var(--paper);
+    background: var(--ink);
+    font: 700 var(--text-14) var(--font-sans);
+  }
+  .primary-button b {
+    margin-left: 1.8rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .primary-button:hover:not(:disabled) {
+      background: var(--signal-dark);
+    }
+  }
+  .form-error {
+    max-width: 780px;
+    margin: var(--space-16) 0 0;
+    color: var(--signal-dark);
+    font-size: var(--text-14);
+  }
+
+  .recent ul {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  .recent li {
+    border-bottom: 1px solid var(--line);
+  }
+  .recent a {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: 0.8rem var(--space-4);
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .recent a:hover {
+      color: var(--signal);
+    }
+  }
+  .recent a span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .recent time {
+    flex: none;
+    color: var(--faded);
+    font: var(--text-14) var(--font-sans);
+  }
+}

@@ -1,0 +1,227 @@
+/* Saved-chat navigation stays separate from the within-chat conversation map. */
+.learning-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.learning-shell.sidebar-collapsed {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+.learning-content {
+  min-width: 0;
+}
+.learning-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: var(--space-16) var(--space-12);
+  padding-top: max(var(--space-16), env(safe-area-inset-top));
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+}
+.sidebar-collapsed .learning-sidebar {
+  padding-inline: var(--space-2);
+}
+.learning-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.sidebar-icon,
+.sidebar-mobile-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-8);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.sidebar-icon {
+  font-size: var(--text-24);
+}
+.sidebar-new {
+  min-height: 44px;
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-10);
+  background: var(--paper-light);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* iOS zooms into fields under 16px; the sidebar's 14px text is fine for a mouse. */
+.sidebar-history {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sidebar-history h2 {
+  margin: 0 0 var(--space-12);
+  color: var(--faded);
+  font-size: var(--text-13);
+  font-weight: 500;
+}
+.sidebar-history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.sidebar-history a {
+  display: grid;
+  gap: 5px;
+  min-height: 52px;
+  padding: var(--space-10);
+  border-radius: var(--radius-8);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: var(--text-14);
+}
+.sidebar-history a span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sidebar-history a time {
+  color: var(--faded);
+  font-size: var(--text-12);
+}
+.sidebar-history a[aria-current="page"] {
+  background: var(--paper-deep);
+  box-shadow: inset 3px 0 var(--signal);
+}
+.sidebar-hint {
+  color: var(--faded);
+  font-size: var(--text-13);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+.sidebar-mobile-trigger {
+  display: none;
+}
+.learning-drawer:focus {
+  /* Receives focus only when a tap opens the drawer; see Sidebar.tsx. */
+  outline: none;
+}
+.learning-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(320px, calc(100vw - 40px));
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: max(var(--space-16), env(safe-area-inset-top)) var(--space-16)
+    max(var(--space-16), env(safe-area-inset-bottom));
+}
+.learning-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+.learning-drawer::backdrop {
+  background: var(--scrim);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sidebar-icon:hover,
+  .sidebar-mobile-trigger:hover,
+  .sidebar-history a:hover,
+  .sidebar-new:hover {
+    background: var(--paper-deep);
+  }
+}
+@media (max-width: 900px) {
+  .learning-shell,
+  .learning-shell.sidebar-collapsed {
+    display: block;
+  }
+  .learning-sidebar {
+    display: none;
+  }
+  .sidebar-mobile-trigger {
+    display: flex;
+    gap: var(--space-8);
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 var(--space-16);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+    font-size: var(--text-14);
+  }
+  .learning-content:has(.workspace-shell) {
+    height: var(--keyboard-viewport-height, 100dvh);
+    grid-template-rows: 44px minmax(0, 1fr);
+  }
+  .learning-content > .workspace-shell {
+    height: 100%;
+  }
+}
+
+/* Keep the native modal in the top layer through its compositor-only exit. */
+.learning-drawer {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition:
+    transform 240ms var(--ease-drawer),
+    opacity 200ms var(--ease-out),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+.learning-drawer[open] {
+  transform: none;
+  opacity: 1;
+}
+.learning-drawer::backdrop {
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-out),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+.learning-drawer[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .learning-drawer[open] {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  .learning-drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-drawer,
+  .learning-drawer::backdrop {
+    transition: none;
+  }
+  .learning-drawer,
+  .learning-drawer[open] {
+    transform: none;
+  }
+}
+html[data-input="keyboard"] .learning-drawer,
+html[data-input="keyboard"] .learning-drawer::backdrop {
+  transition: none;
+}
