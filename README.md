@@ -1,5 +1,29 @@
 # Tumble
 
+[![CI](https://github.com/distributedlock/tumble.sh/actions/workflows/ci.yml/badge.svg)](https://github.com/distributedlock/tumble.sh/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](Cargo.toml)
+[![Secrets: Gitleaks](https://img.shields.io/badge/secrets-gitleaks-blue.svg)](.gitleaks.toml)
+
+[![Rust 2024](https://img.shields.io/badge/Rust-2024_edition-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![100% safe Rust](https://img.shields.io/badge/unsafe-0_blocks-success?logo=rust&logoColor=white)](https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html)
+[![Clippy: deny warnings](https://img.shields.io/badge/clippy-deny_warnings-success?logo=rust&logoColor=white)](https://github.com/rust-lang/rust-clippy)
+[![rustfmt](https://img.shields.io/badge/format-rustfmt-success?logo=rust&logoColor=white)](https://github.com/rust-lang/rustfmt)
+[![Lint: oxlint](https://img.shields.io/badge/lint-oxlint-00c2a8)](https://oxc.rs/docs/guide/usage/linter)
+[![Format: oxfmt](https://img.shields.io/badge/format-oxfmt-00c2a8)](https://oxc.rs/docs/guide/usage/formatter)
+
+[![Axum](https://img.shields.io/badge/Axum-API-orange)](https://github.com/tokio-rs/axum)
+[![Tokio](https://img.shields.io/badge/Tokio-async-orange)](https://tokio.rs)
+[![SQLx](https://img.shields.io/badge/SQLx-queries-orange)](https://github.com/launchbadge/sqlx)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Bun](https://img.shields.io/badge/Bun-1.4.3%2B-000000?logo=bun&logoColor=white)](https://bun.sh)
+[![Vitest](https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev)
+[![Playwright](https://img.shields.io/badge/E2E-Playwright-2EAD33)](https://playwright.dev)
+[![OpenRouter](https://img.shields.io/badge/LLM-OpenRouter-6566F1)](https://openrouter.ai)
+[![Turbopuffer](https://img.shields.io/badge/search-Turbopuffer-111111)](https://turbopuffer.com)
+
 Fall into something interesting.
 
 Tumble is an AI-powered learning workspace for the curious. Ask a question, explore an answer, and branch into any concept that catches your attention. Every answer is a starting point.
